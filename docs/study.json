@@ -1,0 +1,87 @@
+{
+  "seed": 701,
+  "trials_per_cell": 250,
+  "windows": 4000,
+  "results": {
+    "healthy/50": {
+      "aggregate_review": 0,
+      "cohort_review": 250,
+      "release_trigger": 0
+    },
+    "healthy/100": {
+      "aggregate_review": 0,
+      "cohort_review": 4,
+      "release_trigger": 4
+    },
+    "healthy/500": {
+      "aggregate_review": 0,
+      "cohort_review": 0,
+      "release_trigger": 0
+    },
+    "healthy/2000": {
+      "aggregate_review": 0,
+      "cohort_review": 0,
+      "release_trigger": 0
+    },
+    "small_shift/50": {
+      "aggregate_review": 0,
+      "cohort_review": 250,
+      "release_trigger": 0
+    },
+    "small_shift/100": {
+      "aggregate_review": 0,
+      "cohort_review": 171,
+      "release_trigger": 171
+    },
+    "small_shift/500": {
+      "aggregate_review": 0,
+      "cohort_review": 229,
+      "release_trigger": 229
+    },
+    "small_shift/2000": {
+      "aggregate_review": 0,
+      "cohort_review": 249,
+      "release_trigger": 249
+    },
+    "large_shift/50": {
+      "aggregate_review": 0,
+      "cohort_review": 250,
+      "release_trigger": 0
+    },
+    "large_shift/100": {
+      "aggregate_review": 0,
+      "cohort_review": 250,
+      "release_trigger": 250
+    },
+    "large_shift/500": {
+      "aggregate_review": 0,
+      "cohort_review": 250,
+      "release_trigger": 250
+    },
+    "large_shift/2000": {
+      "aggregate_review": 250,
+      "cohort_review": 250,
+      "release_trigger": 250
+    },
+    "shared_outage/50": {
+      "aggregate_review": 250,
+      "cohort_review": 250,
+      "release_trigger": 0
+    },
+    "shared_outage/100": {
+      "aggregate_review": 250,
+      "cohort_review": 250,
+      "release_trigger": 7
+    },
+    "shared_outage/500": {
+      "aggregate_review": 250,
+      "cohort_review": 250,
+      "release_trigger": 4
+    },
+    "shared_outage/2000": {
+      "aggregate_review": 250,
+      "cohort_review": 250,
+      "release_trigger": 0
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "validation": {
+    "word_None": {
+      "threshold": 0.15,
+      "tp": 12,
+      "fp": 0,
+      "fn": 10,
+      "f1": 0.7058823529411765,
+      "loss": 50
+    },
+    "word_balanced": {
+      "threshold": 0.45,
+      "tp": 12,
+      "fp": 0,
+      "fn": 10,
+      "f1": 0.7058823529411765,
+      "loss": 50
+    },
+    "character_None": {
+      "threshold": 0.05,
+      "tp": 21,
+      "fp": 26,
+      "fn": 1,
+      "f1": 0.6086956521739131,
+      "loss": 31
+    },
+    "character_balanced": {
+      "threshold": 0.2,
+      "tp": 21,
+      "fp": 4,
+      "fn": 1,
+      "f1": 0.8936170212765957,
+      "loss": 9
+    }
+  },
+  "chosen": "character_balanced",
+  "test": {
+    "tp": 18,
+    "fp": 74,
+    "fn": 6,
+    "f1": 0.3103448275862069,
+    "loss": 104
+  },
+  "novel": {
+    "tp": 15,
+    "fp": 74,
+    "fn": 6,
+    "f1": 0.2727272727272727,
+    "loss": 104
+  },
+  "non_info_only": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 6,
+    "f1": 0.8571428571428571,
+    "loss": 30
+  },
+  "non_info_calls": 51
+}

@@ -1,0 +1,113 @@
+{
+  "incident": {
+    "status": "review",
+    "decision": "rollback_review",
+    "reasons": [
+      "Canary error gap meets the release review criteria."
+    ],
+    "results": [
+      {
+        "role": "history",
+        "task": "Find related reviewed incidents for this service.",
+        "fact": {
+          "id": "H1",
+          "matches": [],
+          "text": "0 related reviewed incidents."
+        },
+        "interpretation": null,
+        "elapsed_ms": 0.08
+      },
+      {
+        "role": "release",
+        "task": "Compare canary and stable error proportions with Wilson intervals.",
+        "fact": {
+          "id": "R1",
+          "thin": false,
+          "regression": true,
+          "canary_interval": [
+            0.16728549897175743,
+            0.23728910530517394
+          ],
+          "stable_interval": [
+            0.00399474251403696,
+            0.00693151917400045
+          ],
+          "gap_pp": 19.4737,
+          "text": "Canary 100/500 (20.00%) vs stable 50/9500 (0.53%). Gap +19.47 pp. Release discrepancy."
+        },
+        "interpretation": null,
+        "elapsed_ms": 0.07
+      },
+      {
+        "role": "telemetry",
+        "task": "Check error rate, sample size and latency.",
+        "fact": {
+          "id": "T1",
+          "high": false,
+          "incomplete": false,
+          "text": "150/10000 errors (1.50%), p95 384 ms."
+        },
+        "interpretation": null,
+        "elapsed_ms": 0.08
+      }
+    ],
+    "summary": "Compare the canary with the previous release before any rollback.",
+    "proposal": null,
+    "routing": {
+      "budget": 4,
+      "spent": 3,
+      "trace": [
+        {
+          "selected": [
+            "telemetry",
+            "release"
+          ],
+          "reason": "policy evidence",
+          "remaining": 4,
+          "required": [
+            "telemetry",
+            "release"
+          ]
+        },
+        {
+          "selected": [
+            "history"
+          ],
+          "reason": "advisory context",
+          "remaining": 2,
+          "required": []
+        },
+        {
+          "selected": [],
+          "reason": "stop",
+          "remaining": 1,
+          "required": []
+        }
+      ],
+      "skipped": [
+        "changes"
+      ]
+    },
+    "mode": "rules"
+  },
+  "separate_simulation": {
+    "prediction": 1,
+    "confidence": 0.8640489546149923,
+    "review": true,
+    "remaining": 0,
+    "trace": [
+      {
+        "role": "database",
+        "value": 1,
+        "remaining": 1,
+        "expected_gain": 0.20667947302349915
+      },
+      {
+        "role": "network",
+        "value": 2,
+        "remaining": 0,
+        "expected_gain": 0.005937656554675597
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+./env/lib/python3.12/site-packages/platformdirs/api.py:443: RuntimeDirWarning: XDG_RUNTIME_DIR ~/.local/run has mode 0755, not 0700, falling back to /tmp/runtime-1000
+  return Path(self.user_runtime_dir)
+waiting for server to start.... done
+server started
+.....                                                                    [100%]
+5 passed in 14.59s
+PASS: desktop review, decision persistence, mobile monitor and overflow checks
+PASS: interactive canary investigation
+waiting for server to shut down.... done
+server stopped

@@ -1,0 +1,4151 @@
+{
+  "iid-2310": {
+    "hindsight_any_correct": 0.94495,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.8421,
+        "calls": 1.3007,
+        "cost": 2.13655,
+        "brier": 0.25429472945361997,
+        "ece": 0.006645145681648356,
+        "selective": {
+          "0.5": {
+            "coverage": 0.86975,
+            "risk": 0.11807990801954582,
+            "errors": 2054
+          },
+          "0.7": {
+            "coverage": 0.85165,
+            "risk": 0.11201784770739154,
+            "errors": 1908
+          },
+          "0.8": {
+            "coverage": 0.85165,
+            "risk": 0.11201784770739154,
+            "errors": 1908
+          },
+          "0.9": {
+            "coverage": 0.4055,
+            "risk": 0.07879161528976575,
+            "errors": 639
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.04748509945548588,
+          -0.038014900544514126
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.79935,
+        "calls": 1.8181,
+        "cost": 2.5976,
+        "brier": 0.3089659434532753,
+        "ece": 0.07052927428444264,
+        "selective": {
+          "0.5": {
+            "coverage": 0.83915,
+            "risk": 0.13561341833998686,
+            "errors": 2276
+          },
+          "0.7": {
+            "coverage": 0.7387,
+            "risk": 0.11960200351969674,
+            "errors": 1767
+          },
+          "0.8": {
+            "coverage": 0.65175,
+            "risk": 0.09942462600690449,
+            "errors": 1296
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.43125,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.6780256886944758,
+        "ece": 0.04619085078856997,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.3599947483798224,
+          0.37620525162017754
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.567,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.48890474001379336,
+        "ece": 0.1885752866608206,
+        "selective": {
+          "0.5": {
+            "coverage": 0.73505,
+            "risk": 0.29147677028773555,
+            "errors": 4285
+          },
+          "0.7": {
+            "coverage": 0.32285,
+            "risk": 0.0679882298280935,
+            "errors": 439
+          },
+          "0.8": {
+            "coverage": 0.13995,
+            "risk": 0.05108967488388705,
+            "errors": 143
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.22520101208844162,
+          0.23949898791155838
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.64965,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5333265479421072,
+        "ece": 0.08453126026173378,
+        "selective": {
+          "0.5": {
+            "coverage": 0.53675,
+            "risk": 0.23614345598509545,
+            "errors": 2535
+          },
+          "0.7": {
+            "coverage": 0.21415,
+            "risk": 0.21573663320102732,
+            "errors": 924
+          },
+          "0.8": {
+            "coverage": 0.0967,
+            "risk": 0.19027921406411585,
+            "errors": 368
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.14357990729730877,
+          0.15582009270269123
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.51915,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5697776054711178,
+        "ece": 0.09422644780992873,
+        "selective": {
+          "0.5": {
+            "coverage": 0.54425,
+            "risk": 0.4054203031694993,
+            "errors": 4413
+          },
+          "0.7": {
+            "coverage": 0.187,
+            "risk": 0.21818181818181814,
+            "errors": 816
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.2724288572983284,
+          0.2879711427016716
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.55145,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.56286307166241,
+        "ece": 0.02833995543091204,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7124,
+            "risk": 0.39198483997754074,
+            "errors": 5585
+          },
+          "0.7": {
+            "coverage": 0.0755,
+            "risk": 0.14768211920529806,
+            "errors": 223
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.2401951674158709,
+          0.2556048325841291
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.7015,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.37623752491874596,
+        "ece": 0.09333544119428329,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6731,
+            "risk": 0.18979349279453273,
+            "errors": 2555
+          },
+          "0.7": {
+            "coverage": 0.5675,
+            "risk": 0.09022026431718067,
+            "errors": 1024
+          },
+          "0.8": {
+            "coverage": 0.4013,
+            "risk": 0.08472464490406184,
+            "errors": 680
+          },
+          "0.9": {
+            "coverage": 0.10345,
+            "risk": 0.022716288061865653,
+            "errors": 47
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.09251133279005154,
+          0.10318866720994847
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.72185,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.37986066260041096,
+        "ece": 0.07770290434392223,
+        "selective": {
+          "0.5": {
+            "coverage": 0.8314,
+            "risk": 0.23508539812364682,
+            "errors": 3909
+          },
+          "0.7": {
+            "coverage": 0.5531,
+            "risk": 0.11245706020611101,
+            "errors": 1244
+          },
+          "0.8": {
+            "coverage": 0.4606,
+            "risk": 0.10584020842379505,
+            "errors": 975
+          },
+          "0.9": {
+            "coverage": 0.01215,
+            "risk": 0.4609053497942387,
+            "errors": 112
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.07159387846268123,
+          0.08340612153731877
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.7109,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.43781926453783054,
+        "ece": 0.05767456845382239,
+        "selective": {
+          "0.5": {
+            "coverage": 0.8155,
+            "risk": 0.23335377069282648,
+            "errors": 3806
+          },
+          "0.7": {
+            "coverage": 0.3292,
+            "risk": 0.16737545565006073,
+            "errors": 1102
+          },
+          "0.8": {
+            "coverage": 0.23675,
+            "risk": 0.12756071805702218,
+            "errors": 604
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.08316101564423038,
+          0.09373898435576962
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.7723,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4119683899060771,
+        "ece": 0.10819382137903681,
+        "selective": {
+          "0.5": {
+            "coverage": 0.85765,
+            "risk": 0.1913367923978313,
+            "errors": 3282
+          },
+          "0.7": {
+            "coverage": 0.3534,
+            "risk": 0.19482173174872663,
+            "errors": 1377
+          },
+          "0.8": {
+            "coverage": 0.18635,
+            "risk": 0.19372149181647436,
+            "errors": 722
+          },
+          "0.9": {
+            "coverage": 0.01395,
+            "risk": 0.43727598566308246,
+            "errors": 122
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.021966736622785706,
+          0.0321332633772143
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.66155,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.45137953962790905,
+        "ece": 0.1022435838409355,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7575,
+            "risk": 0.3047524752475248,
+            "errors": 4617
+          },
+          "0.7": {
+            "coverage": 0.4194,
+            "risk": 0.18884120171673824,
+            "errors": 1584
+          },
+          "0.8": {
+            "coverage": 0.24445,
+            "risk": 0.109224790345674,
+            "errors": 534
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.1307709467214781,
+          0.1448290532785219
+        ]
+      }
+    }
+  },
+  "iid-2311": {
+    "hindsight_any_correct": 0.9427,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.83885,
+        "calls": 1.30875,
+        "cost": 2.1431,
+        "brier": 0.2599236783834417,
+        "ece": 0.005053801075698155,
+        "selective": {
+          "0.5": {
+            "coverage": 0.86375,
+            "risk": 0.12173661360347321,
+            "errors": 2103
+          },
+          "0.7": {
+            "coverage": 0.84615,
+            "risk": 0.11723689653134783,
+            "errors": 1984
+          },
+          "0.8": {
+            "coverage": 0.84615,
+            "risk": 0.11723689653134783,
+            "errors": 1984
+          },
+          "0.9": {
+            "coverage": 0.401,
+            "risk": 0.0754364089775561,
+            "errors": 605
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.04775187595547851,
+          -0.038248124044521485
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.79585,
+        "calls": 1.8225,
+        "cost": 2.5962,
+        "brier": 0.31306001048517385,
+        "ece": 0.06829047585249878,
+        "selective": {
+          "0.5": {
+            "coverage": 0.8351,
+            "risk": 0.13848640881331575,
+            "errors": 2313
+          },
+          "0.7": {
+            "coverage": 0.7303,
+            "risk": 0.12090921539093524,
+            "errors": 1766
+          },
+          "0.8": {
+            "coverage": 0.64755,
+            "risk": 0.10122770442436879,
+            "errors": 1311
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.4286,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.6788162727475191,
+        "ece": 0.04882758991751685,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.35915927672051756,
+          0.3753407232794825
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.5647,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.49007063846163346,
+        "ece": 0.1915010878680107,
+        "selective": {
+          "0.5": {
+            "coverage": 0.72595,
+            "risk": 0.289207245678077,
+            "errors": 4199
+          },
+          "0.7": {
+            "coverage": 0.3165,
+            "risk": 0.057977883096366534,
+            "errors": 367
+          },
+          "0.8": {
+            "coverage": 0.13735,
+            "risk": 0.05205678922460866,
+            "errors": 143
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.22401370306174836,
+          0.23828629693825162
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.6496,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5360063638223965,
+        "ece": 0.0876557327656484,
+        "selective": {
+          "0.5": {
+            "coverage": 0.53365,
+            "risk": 0.24379274805584183,
+            "errors": 2602
+          },
+          "0.7": {
+            "coverage": 0.21415,
+            "risk": 0.22250758813915483,
+            "errors": 953
+          },
+          "0.8": {
+            "coverage": 0.0968,
+            "risk": 0.1947314049586777,
+            "errors": 377
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.14010217675420533,
+          0.15239782324579465
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.5197,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5674442118158307,
+        "ece": 0.10063778314627501,
+        "selective": {
+          "0.5": {
+            "coverage": 0.54335,
+            "risk": 0.40609183767369095,
+            "errors": 4413
+          },
+          "0.7": {
+            "coverage": 0.18485,
+            "risk": 0.20719502299161485,
+            "errors": 766
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.2683788175328302,
+          0.2839211824671698
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.5462,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5684542040521724,
+        "ece": 0.027911652607020603,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7109,
+            "risk": 0.3963989309326206,
+            "errors": 5636
+          },
+          "0.7": {
+            "coverage": 0.07105,
+            "risk": 0.16256157635467983,
+            "errors": 231
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.24200549632794782,
+          0.2572945036720522
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.7024,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.37639275828523033,
+        "ece": 0.09209133715657626,
+        "selective": {
+          "0.5": {
+            "coverage": 0.66385,
+            "risk": 0.18543345635309183,
+            "errors": 2462
+          },
+          "0.7": {
+            "coverage": 0.5614,
+            "risk": 0.08790523690773067,
+            "errors": 987
+          },
+          "0.8": {
+            "coverage": 0.3954,
+            "risk": 0.090161861406171,
+            "errors": 713
+          },
+          "0.9": {
+            "coverage": 0.10005,
+            "risk": 0.027486256871564252,
+            "errors": 55
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.08811958381037299,
+          0.09878041618962702
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.7217,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.3762491627392716,
+        "ece": 0.08206124812676867,
+        "selective": {
+          "0.5": {
+            "coverage": 0.8276,
+            "risk": 0.2335065248912518,
+            "errors": 3865
+          },
+          "0.7": {
+            "coverage": 0.5459,
+            "risk": 0.10725407583806557,
+            "errors": 1171
+          },
+          "0.8": {
+            "coverage": 0.45445,
+            "risk": 0.0973704477940367,
+            "errors": 885
+          },
+          "0.9": {
+            "coverage": 0.0104,
+            "risk": 0.40865384615384615,
+            "errors": 85
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.06827390879541576,
+          0.08002609120458423
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.7117,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.43837474729784337,
+        "ece": 0.0562715550119324,
+        "selective": {
+          "0.5": {
+            "coverage": 0.8143,
+            "risk": 0.232776617954071,
+            "errors": 3791
+          },
+          "0.7": {
+            "coverage": 0.3303,
+            "risk": 0.17151074780502573,
+            "errors": 1133
+          },
+          "0.8": {
+            "coverage": 0.2389,
+            "risk": 0.13311008790288825,
+            "errors": 636
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.07883850629479155,
+          0.08946149370520845
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.76515,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4211617404646351,
+        "ece": 0.1015484189440511,
+        "selective": {
+          "0.5": {
+            "coverage": 0.85845,
+            "risk": 0.19762362397344047,
+            "errors": 3393
+          },
+          "0.7": {
+            "coverage": 0.35625,
+            "risk": 0.20603508771929824,
+            "errors": 1468
+          },
+          "0.8": {
+            "coverage": 0.18585,
+            "risk": 0.19639494215765407,
+            "errors": 730
+          },
+          "0.9": {
+            "coverage": 0.0136,
+            "risk": 0.4522058823529411,
+            "errors": 123
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.025585858601591845,
+          0.03581414139840816
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.6599,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.45391776870548356,
+        "ece": 0.109965360267597,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7548,
+            "risk": 0.30504769475357707,
+            "errors": 4605
+          },
+          "0.7": {
+            "coverage": 0.41445,
+            "risk": 0.19121727590782966,
+            "errors": 1585
+          },
+          "0.8": {
+            "coverage": 0.2393,
+            "risk": 0.10133723359799418,
+            "errors": 485
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.12897917180314364,
+          0.14292082819685634
+        ]
+      }
+    }
+  },
+  "iid-2312": {
+    "hindsight_any_correct": 0.9456,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.8441,
+        "calls": 1.3024,
+        "cost": 2.13805,
+        "brier": 0.2534980561260976,
+        "ece": 0.003710192253264002,
+        "selective": {
+          "0.5": {
+            "coverage": 0.86905,
+            "risk": 0.11995857545595767,
+            "errors": 2085
+          },
+          "0.7": {
+            "coverage": 0.85125,
+            "risk": 0.11465491923641702,
+            "errors": 1952
+          },
+          "0.8": {
+            "coverage": 0.85125,
+            "risk": 0.11465491923641702,
+            "errors": 1952
+          },
+          "0.9": {
+            "coverage": 0.4074,
+            "risk": 0.07388316151202745,
+            "errors": 602
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.048226680621269516,
+          -0.03877331937873048
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.8006,
+        "calls": 1.81925,
+        "cost": 2.5965,
+        "brier": 0.30896241791234175,
+        "ece": 0.06782764483100207,
+        "selective": {
+          "0.5": {
+            "coverage": 0.83935,
+            "risk": 0.13754691130041108,
+            "errors": 2309
+          },
+          "0.7": {
+            "coverage": 0.73815,
+            "risk": 0.12111359479780537,
+            "errors": 1788
+          },
+          "0.8": {
+            "coverage": 0.65535,
+            "risk": 0.10063324940871288,
+            "errors": 1319
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.43255,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.6759635161796134,
+        "ece": 0.044863419704423806,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.3599508318401181,
+          0.37614916815988186
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.56715,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.4874993915639508,
+        "ece": 0.1895280917759646,
+        "selective": {
+          "0.5": {
+            "coverage": 0.73155,
+            "risk": 0.2880185906636593,
+            "errors": 4214
+          },
+          "0.7": {
+            "coverage": 0.3247,
+            "risk": 0.06375115491222672,
+            "errors": 414
+          },
+          "0.8": {
+            "coverage": 0.14,
+            "risk": 0.05035714285714288,
+            "errors": 141
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.22628507448638294,
+          0.24061492551361705
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.65275,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5333419089838765,
+        "ece": 0.09095654927474794,
+        "selective": {
+          "0.5": {
+            "coverage": 0.53845,
+            "risk": 0.2392051258241248,
+            "errors": 2576
+          },
+          "0.7": {
+            "coverage": 0.2188,
+            "risk": 0.22623400365630708,
+            "errors": 990
+          },
+          "0.8": {
+            "coverage": 0.09735,
+            "risk": 0.1951720595788392,
+            "errors": 380
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.14168923239660242,
+          0.1540107676033976
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.5234,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5627477356616768,
+        "ece": 0.10083783544125068,
+        "selective": {
+          "0.5": {
+            "coverage": 0.5441,
+            "risk": 0.3976291122955339,
+            "errors": 4327
+          },
+          "0.7": {
+            "coverage": 0.1861,
+            "risk": 0.20768404083825898,
+            "errors": 773
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.2694837752405061,
+          0.2849162247594939
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.54755,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5620598152364499,
+        "ece": 0.029989207589872287,
+        "selective": {
+          "0.5": {
+            "coverage": 0.71445,
+            "risk": 0.39617887885786274,
+            "errors": 5661
+          },
+          "0.7": {
+            "coverage": 0.07085,
+            "risk": 0.15384615384615385,
+            "errors": 218
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.24536426199352104,
+          0.260735738006479
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.7059,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.3758421941664156,
+        "ece": 0.08962093241194778,
+        "selective": {
+          "0.5": {
+            "coverage": 0.67325,
+            "risk": 0.18774600816932785,
+            "errors": 2528
+          },
+          "0.7": {
+            "coverage": 0.5716,
+            "risk": 0.09245976207137863,
+            "errors": 1057
+          },
+          "0.8": {
+            "coverage": 0.40155,
+            "risk": 0.09214294608392481,
+            "errors": 740
+          },
+          "0.9": {
+            "coverage": 0.1022,
+            "risk": 0.026418786692759322,
+            "errors": 54
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.089363914453155,
+          0.10003608554684501
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.72355,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.3731128437092048,
+        "ece": 0.0826616085709682,
+        "selective": {
+          "0.5": {
+            "coverage": 0.83305,
+            "risk": 0.23083848508492888,
+            "errors": 3846
+          },
+          "0.7": {
+            "coverage": 0.5504,
+            "risk": 0.10574127906976749,
+            "errors": 1164
+          },
+          "0.8": {
+            "coverage": 0.46175,
+            "risk": 0.09745533297238762,
+            "errors": 900
+          },
+          "0.9": {
+            "coverage": 0.00995,
+            "risk": 0.38190954773869346,
+            "errors": 76
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.07120075108501582,
+          0.08289924891498417
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.71735,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.4345253021347229,
+        "ece": 0.062000787655525996,
+        "selective": {
+          "0.5": {
+            "coverage": 0.81955,
+            "risk": 0.22829601610639982,
+            "errors": 3742
+          },
+          "0.7": {
+            "coverage": 0.3379,
+            "risk": 0.17653151820065105,
+            "errors": 1193
+          },
+          "0.8": {
+            "coverage": 0.2435,
+            "risk": 0.1336755646817248,
+            "errors": 651
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.07797387287578554,
+          0.08852612712421447
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.7728,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4128016302408985,
+        "ece": 0.11224217309503219,
+        "selective": {
+          "0.5": {
+            "coverage": 0.85965,
+            "risk": 0.19176409003664285,
+            "errors": 3297
+          },
+          "0.7": {
+            "coverage": 0.3565,
+            "risk": 0.20154277699859746,
+            "errors": 1437
+          },
+          "0.8": {
+            "coverage": 0.1902,
+            "risk": 0.2032071503680336,
+            "errors": 773
+          },
+          "0.9": {
+            "coverage": 0.01295,
+            "risk": 0.4362934362934363,
+            "errors": 113
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.022693947074145814,
+          0.03290605292585418
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.6635,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.44610865034298186,
+        "ece": 0.10939591878990382,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7591,
+            "risk": 0.3074035041496509,
+            "errors": 4667
+          },
+          "0.7": {
+            "coverage": 0.41695,
+            "risk": 0.18599352440340566,
+            "errors": 1551
+          },
+          "0.8": {
+            "coverage": 0.2442,
+            "risk": 0.10462735462735462,
+            "errors": 511
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.13012041453251952,
+          0.14407958546748048
+        ]
+      }
+    }
+  },
+  "known_shift-2310": {
+    "hindsight_any_correct": 0.9317,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.38835,
+        "calls": 1.5111,
+        "cost": 2.4311,
+        "brier": 0.9212073992667345,
+        "ece": 0.35954427668524,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7035,
+            "risk": 0.5260838663823739,
+            "errors": 7402
+          },
+          "0.7": {
+            "coverage": 0.61225,
+            "risk": 0.5502654144548795,
+            "errors": 6738
+          },
+          "0.8": {
+            "coverage": 0.61225,
+            "risk": 0.5502654144548795,
+            "errors": 6738
+          },
+          "0.9": {
+            "coverage": 0.30725,
+            "risk": 0.7259560618388934,
+            "errors": 4461
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.3121089760300451,
+          0.3296910239699549
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.70925,
+        "calls": 1.67835,
+        "cost": 2.2551,
+        "brier": 0.435540278725152,
+        "ece": 0.0667312057913152,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7424,
+            "risk": 0.25983297413793105,
+            "errors": 3858
+          },
+          "0.7": {
+            "coverage": 0.63535,
+            "risk": 0.21680963248603136,
+            "errors": 2755
+          },
+          "0.8": {
+            "coverage": 0.49425,
+            "risk": 0.22913505311077387,
+            "errors": 2265
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.53035,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.6152347352518681,
+        "ece": 0.054315211273445935,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.1709142158869279,
+          0.1868857841130721
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.6515,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5489818784802819,
+        "ece": 0.18852213227153505,
+        "selective": {
+          "0.5": {
+            "coverage": 0.58575,
+            "risk": 0.37780623132735813,
+            "errors": 4426
+          },
+          "0.7": {
+            "coverage": 0.11415,
+            "risk": 0.5948313622426631,
+            "errors": 1358
+          },
+          "0.8": {
+            "coverage": 0.02025,
+            "risk": 0.6987654320987654,
+            "errors": 283
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.05055345730879506,
+          0.06494654269120495
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.53715,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.537630763709335,
+        "ece": 0.08829690091451561,
+        "selective": {
+          "0.5": {
+            "coverage": 0.5824,
+            "risk": 0.3776614010989011,
+            "errors": 4399
+          },
+          "0.7": {
+            "coverage": 0.322,
+            "risk": 0.1732919254658385,
+            "errors": 1116
+          },
+          "0.8": {
+            "coverage": 0.19515,
+            "risk": 0.145529080194722,
+            "errors": 568
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.16575504572676553,
+          0.17844495427323448
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.64455,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5337758783970885,
+        "ece": 0.10195345654121345,
+        "selective": {
+          "0.5": {
+            "coverage": 0.54935,
+            "risk": 0.26968235187039225,
+            "errors": 2963
+          },
+          "0.7": {
+            "coverage": 0.25205,
+            "risk": 0.21642531243800833,
+            "errors": 1091
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.05850931764179399,
+          0.07089068235820599
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.53355,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5814583720950949,
+        "ece": 0.03306827048628101,
+        "selective": {
+          "0.5": {
+            "coverage": 0.64935,
+            "risk": 0.4888734888734889,
+            "errors": 6349
+          },
+          "0.7": {
+            "coverage": 0.01985,
+            "risk": 0.7304785894206549,
+            "errors": 290
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.16724301304765016,
+          0.18415698695234983
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.67965,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4670866667831831,
+        "ece": 0.08400533012057546,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6505,
+            "risk": 0.259185242121445,
+            "errors": 3372
+          },
+          "0.7": {
+            "coverage": 0.44575,
+            "risk": 0.2630398205272013,
+            "errors": 2345
+          },
+          "0.8": {
+            "coverage": 0.35535,
+            "risk": 0.1756015196285352,
+            "errors": 1248
+          },
+          "0.9": {
+            "coverage": 0.0117,
+            "risk": 0.5470085470085471,
+            "errors": 128
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.02398686588874562,
+          0.03521313411125439
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.68135,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4638880753340886,
+        "ece": 0.07605280099890735,
+        "selective": {
+          "0.5": {
+            "coverage": 0.76585,
+            "risk": 0.3028008095580075,
+            "errors": 4638
+          },
+          "0.7": {
+            "coverage": 0.37565,
+            "risk": 0.256355650206309,
+            "errors": 1926
+          },
+          "0.8": {
+            "coverage": 0.21625,
+            "risk": 0.17803468208092488,
+            "errors": 770
+          },
+          "0.9": {
+            "coverage": 0.06495,
+            "risk": 0.02617397998460358,
+            "errors": 34
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.022687935410217522,
+          0.03311206458978248
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.664,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.4646626107656404,
+        "ece": 0.05863894221390699,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7224,
+            "risk": 0.3217746400885936,
+            "errors": 4649
+          },
+          "0.7": {
+            "coverage": 0.5066,
+            "risk": 0.1718318199763127,
+            "errors": 1741
+          },
+          "0.8": {
+            "coverage": 0.39315,
+            "risk": 0.16062571537581072,
+            "errors": 1263
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.041133840220112114,
+          0.04936615977988788
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.57775,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.490533434446817,
+        "ece": 0.10153817727838475,
+        "selective": {
+          "0.5": {
+            "coverage": 0.77315,
+            "risk": 0.42100497962879135,
+            "errors": 6510
+          },
+          "0.7": {
+            "coverage": 0.32595,
+            "risk": 0.17042491179628783,
+            "errors": 1111
+          },
+          "0.8": {
+            "coverage": 0.16065,
+            "risk": 0.07033924680983505,
+            "errors": 226
+          },
+          "0.9": {
+            "coverage": 0.0873,
+            "risk": 0.02004581901489122,
+            "errors": 35
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.1252722893581195,
+          0.13772771064188052
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.62545,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.49549497558368605,
+        "ece": 0.1097141445199134,
+        "selective": {
+          "0.5": {
+            "coverage": 0.70135,
+            "risk": 0.32273472588579166,
+            "errors": 4527
+          },
+          "0.7": {
+            "coverage": 0.40045,
+            "risk": 0.22986640029966288,
+            "errors": 1841
+          },
+          "0.8": {
+            "coverage": 0.1913,
+            "risk": 0.2835859905906952,
+            "errors": 1085
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.07658928953278027,
+          0.09101071046721973
+        ]
+      }
+    }
+  },
+  "known_shift-2311": {
+    "hindsight_any_correct": 0.92785,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.38895,
+        "calls": 1.51005,
+        "cost": 2.4294,
+        "brier": 0.9219740924953114,
+        "ece": 0.35787850275327415,
+        "selective": {
+          "0.5": {
+            "coverage": 0.70325,
+            "risk": 0.5247778172769286,
+            "errors": 7381
+          },
+          "0.7": {
+            "coverage": 0.6102,
+            "risk": 0.5531792854801705,
+            "errors": 6751
+          },
+          "0.8": {
+            "coverage": 0.6102,
+            "risk": 0.5531792854801705,
+            "errors": 6751
+          },
+          "0.9": {
+            "coverage": 0.30685,
+            "risk": 0.7216881212318722,
+            "errors": 4429
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.3058410565033524,
+          0.32355894349664754
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.70365,
+        "calls": 1.6807,
+        "cost": 2.25725,
+        "brier": 0.4431166584338251,
+        "ece": 0.06678377502494859,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7408,
+            "risk": 0.2673461123110151,
+            "errors": 3961
+          },
+          "0.7": {
+            "coverage": 0.63175,
+            "risk": 0.22279382667194303,
+            "errors": 2815
+          },
+          "0.8": {
+            "coverage": 0.48775,
+            "risk": 0.23731419784725782,
+            "errors": 2315
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.51855,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.6196977458345772,
+        "ece": 0.042506293106356,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.17709327791795387,
+          0.1931067220820461
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.6468,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5520985209004411,
+        "ece": 0.18608136270269182,
+        "selective": {
+          "0.5": {
+            "coverage": 0.5914,
+            "risk": 0.37529590801488,
+            "errors": 4439
+          },
+          "0.7": {
+            "coverage": 0.1153,
+            "risk": 0.5997398091934085,
+            "errors": 1383
+          },
+          "0.8": {
+            "coverage": 0.0195,
+            "risk": 0.7205128205128205,
+            "errors": 281
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.04959096073789716,
+          0.06410903926210283
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.5275,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5454500548287038,
+        "ece": 0.09056397275861283,
+        "selective": {
+          "0.5": {
+            "coverage": 0.57585,
+            "risk": 0.391508205261787,
+            "errors": 4509
+          },
+          "0.7": {
+            "coverage": 0.3132,
+            "risk": 0.18087484035759893,
+            "errors": 1133
+          },
+          "0.8": {
+            "coverage": 0.19045,
+            "risk": 0.1590968758204253,
+            "errors": 606
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.16975920052809554,
+          0.18254079947190446
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.63225,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5425095097671941,
+        "ece": 0.09208504639679592,
+        "selective": {
+          "0.5": {
+            "coverage": 0.55065,
+            "risk": 0.2822119313538546,
+            "errors": 3108
+          },
+          "0.7": {
+            "coverage": 0.25845,
+            "risk": 0.23079899400270842,
+            "errors": 1193
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.06521260555357089,
+          0.07758739444642912
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.53185,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5811361109089986,
+        "ece": 0.02905631125625274,
+        "selective": {
+          "0.5": {
+            "coverage": 0.64395,
+            "risk": 0.48489789579936327,
+            "errors": 6245
+          },
+          "0.7": {
+            "coverage": 0.01865,
+            "risk": 0.7238605898123325,
+            "errors": 270
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.16340507603142101,
+          0.180194923968579
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.6817,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4699685509851568,
+        "ece": 0.09353552280490231,
+        "selective": {
+          "0.5": {
+            "coverage": 0.65225,
+            "risk": 0.2568033729398237,
+            "errors": 3350
+          },
+          "0.7": {
+            "coverage": 0.43955,
+            "risk": 0.26857012854055284,
+            "errors": 2361
+          },
+          "0.8": {
+            "coverage": 0.34535,
+            "risk": 0.17836976979875485,
+            "errors": 1232
+          },
+          "0.9": {
+            "coverage": 0.01105,
+            "risk": 0.5520361990950227,
+            "errors": 122
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.016379042169037922,
+          0.02752095783096208
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.6666,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.47408628136675035,
+        "ece": 0.0741476902294421,
+        "selective": {
+          "0.5": {
+            "coverage": 0.76655,
+            "risk": 0.31374339573413346,
+            "errors": 4810
+          },
+          "0.7": {
+            "coverage": 0.3832,
+            "risk": 0.26356993736951984,
+            "errors": 2020
+          },
+          "0.8": {
+            "coverage": 0.2262,
+            "risk": 0.18877099911582673,
+            "errors": 854
+          },
+          "0.9": {
+            "coverage": 0.0707,
+            "risk": 0.028995756718528942,
+            "errors": 41
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.03174740090317408,
+          0.04235259909682592
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.6553,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.47572449282410606,
+        "ece": 0.06600627120866996,
+        "selective": {
+          "0.5": {
+            "coverage": 0.72295,
+            "risk": 0.32969084998962583,
+            "errors": 4767
+          },
+          "0.7": {
+            "coverage": 0.50475,
+            "risk": 0.18335809806835068,
+            "errors": 1851
+          },
+          "0.8": {
+            "coverage": 0.3948,
+            "risk": 0.17527862208713274,
+            "errors": 1384
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.044201074001437586,
+          0.05249892599856241
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.5675,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.49590116202749507,
+        "ece": 0.1098655436701064,
+        "selective": {
+          "0.5": {
+            "coverage": 0.77465,
+            "risk": 0.43058155295940104,
+            "errors": 6671
+          },
+          "0.7": {
+            "coverage": 0.32265,
+            "risk": 0.17511235084456844,
+            "errors": 1130
+          },
+          "0.8": {
+            "coverage": 0.1596,
+            "risk": 0.07080200501253131,
+            "errors": 226
+          },
+          "0.9": {
+            "coverage": 0.08805,
+            "risk": 0.02441794434980127,
+            "errors": 43
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.12991141962234545,
+          0.14238858037765453
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.62285,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4991577927252876,
+        "ece": 0.10468960940550516,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6986,
+            "risk": 0.3223590037217292,
+            "errors": 4504
+          },
+          "0.7": {
+            "coverage": 0.4049,
+            "risk": 0.24203507038775007,
+            "errors": 1960
+          },
+          "0.8": {
+            "coverage": 0.1959,
+            "risk": 0.2968351199591628,
+            "errors": 1163
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.07371026459970456,
+          0.08788973540029543
+        ]
+      }
+    }
+  },
+  "known_shift-2312": {
+    "hindsight_any_correct": 0.9265,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.38375,
+        "calls": 1.5029,
+        "cost": 2.419,
+        "brier": 0.9246286500933878,
+        "ece": 0.3626368535478945,
+        "selective": {
+          "0.5": {
+            "coverage": 0.69885,
+            "risk": 0.5259354654074551,
+            "errors": 7351
+          },
+          "0.7": {
+            "coverage": 0.61155,
+            "risk": 0.5490965579265801,
+            "errors": 6716
+          },
+          "0.8": {
+            "coverage": 0.61155,
+            "risk": 0.5490965579265801,
+            "errors": 6716
+          },
+          "0.9": {
+            "coverage": 0.30365,
+            "risk": 0.7268236456446566,
+            "errors": 4414
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.31061705957134356,
+          0.3281829404286565
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.70315,
+        "calls": 1.6835,
+        "cost": 2.25745,
+        "brier": 0.44290640516451213,
+        "ece": 0.06352151552006002,
+        "selective": {
+          "0.5": {
+            "coverage": 0.73235,
+            "risk": 0.26182836075646887,
+            "errors": 3835
+          },
+          "0.7": {
+            "coverage": 0.6269,
+            "risk": 0.22013080236082305,
+            "errors": 2760
+          },
+          "0.8": {
+            "coverage": 0.48495,
+            "risk": 0.2323950922775544,
+            "errors": 2254
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.52545,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.6188040311912951,
+        "ece": 0.049460659156601625,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.16969106241185108,
+          0.1857089375881489
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.64575,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5542269635866164,
+        "ece": 0.18783820315806685,
+        "selective": {
+          "0.5": {
+            "coverage": 0.58175,
+            "risk": 0.38091963902019765,
+            "errors": 4432
+          },
+          "0.7": {
+            "coverage": 0.11445,
+            "risk": 0.6028833551769331,
+            "errors": 1380
+          },
+          "0.8": {
+            "coverage": 0.01965,
+            "risk": 0.7506361323155216,
+            "errors": 295
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0501398075770059,
+          0.0646601924229941
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.5359,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5401145208952415,
+        "ece": 0.08881321181275456,
+        "selective": {
+          "0.5": {
+            "coverage": 0.5707,
+            "risk": 0.378570176975644,
+            "errors": 4321
+          },
+          "0.7": {
+            "coverage": 0.3185,
+            "risk": 0.17158555729984304,
+            "errors": 1093
+          },
+          "0.8": {
+            "coverage": 0.19025,
+            "risk": 0.14375821287779234,
+            "errors": 547
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.16087189336815302,
+          0.173628106631847
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.63715,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.5411595721122637,
+        "ece": 0.10031159280618657,
+        "selective": {
+          "0.5": {
+            "coverage": 0.54505,
+            "risk": 0.2785065590312815,
+            "errors": 3036
+          },
+          "0.7": {
+            "coverage": 0.25305,
+            "risk": 0.23236514522821572,
+            "errors": 1176
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.05988376766833562,
+          0.07211623233166439
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.5347,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.5810133663468224,
+        "ece": 0.027395427543538183,
+        "selective": {
+          "0.5": {
+            "coverage": 0.65295,
+            "risk": 0.4832682441228272,
+            "errors": 6311
+          },
+          "0.7": {
+            "coverage": 0.0186,
+            "risk": 0.685483870967742,
+            "errors": 255
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.16003120053113123,
+          0.17686879946886874
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.6747,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4731222056237738,
+        "ece": 0.08184526471269817,
+        "selective": {
+          "0.5": {
+            "coverage": 0.64075,
+            "risk": 0.25868123293016,
+            "errors": 3315
+          },
+          "0.7": {
+            "coverage": 0.4422,
+            "risk": 0.26153324287652646,
+            "errors": 2313
+          },
+          "0.8": {
+            "coverage": 0.35105,
+            "risk": 0.1739068508759436,
+            "errors": 1221
+          },
+          "0.9": {
+            "coverage": 0.01235,
+            "risk": 0.6477732793522267,
+            "errors": 160
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.02284342728124547,
+          0.03405657271875453
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.6713,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4732051810758995,
+        "ece": 0.07943368238228753,
+        "selective": {
+          "0.5": {
+            "coverage": 0.76325,
+            "risk": 0.3090730429086145,
+            "errors": 4718
+          },
+          "0.7": {
+            "coverage": 0.37175,
+            "risk": 0.2626765299260255,
+            "errors": 1953
+          },
+          "0.8": {
+            "coverage": 0.2119,
+            "risk": 0.1920717319490326,
+            "errors": 814
+          },
+          "0.9": {
+            "coverage": 0.0651,
+            "risk": 0.02611367127496156,
+            "errors": 34
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.026624795040905747,
+          0.03707520495909426
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.65985,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.4706558340834542,
+        "ece": 0.05738261492376576,
+        "selective": {
+          "0.5": {
+            "coverage": 0.71935,
+            "risk": 0.3216097866129144,
+            "errors": 4627
+          },
+          "0.7": {
+            "coverage": 0.50645,
+            "risk": 0.17869483660775987,
+            "errors": 1810
+          },
+          "0.8": {
+            "coverage": 0.3918,
+            "risk": 0.16909137314956613,
+            "errors": 1325
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.03917166240632329,
+          0.047428337593676706
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.57705,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.49196469370057966,
+        "ece": 0.10430525189908232,
+        "selective": {
+          "0.5": {
+            "coverage": 0.76805,
+            "risk": 0.42139183646897993,
+            "errors": 6473
+          },
+          "0.7": {
+            "coverage": 0.32425,
+            "risk": 0.1662297609868928,
+            "errors": 1078
+          },
+          "0.8": {
+            "coverage": 0.16305,
+            "risk": 0.06409076970254524,
+            "errors": 209
+          },
+          "0.9": {
+            "coverage": 0.0878,
+            "risk": 0.014806378132118492,
+            "errors": 26
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.11988323267340656,
+          0.13231676732659342
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.6249,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.4985365516537035,
+        "ece": 0.10629896060297049,
+        "selective": {
+          "0.5": {
+            "coverage": 0.69975,
+            "risk": 0.3230439442658092,
+            "errors": 4521
+          },
+          "0.7": {
+            "coverage": 0.40105,
+            "risk": 0.23363670365291112,
+            "errors": 1874
+          },
+          "0.8": {
+            "coverage": 0.19375,
+            "risk": 0.295483870967742,
+            "errors": 1145
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0711920960012591,
+          0.0853079039987409
+        ]
+      }
+    }
+  },
+  "reverse-2310": {
+    "hindsight_any_correct": 0.6248,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.2945,
+        "calls": 1.35885,
+        "cost": 2.24045,
+        "brier": 1.1496649634725218,
+        "ece": 0.5349265151820526,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7573,
+            "risk": 0.7248118315066685,
+            "errors": 10978
+          },
+          "0.7": {
+            "coverage": 0.7465,
+            "risk": 0.7271265907568654,
+            "errors": 10856
+          },
+          "0.8": {
+            "coverage": 0.7465,
+            "risk": 0.7271265907568654,
+            "errors": 10856
+          },
+          "0.9": {
+            "coverage": 0.3163,
+            "risk": 0.8199494151122352,
+            "errors": 5187
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.02837454207172055,
+          -0.018225457928279454
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.2712,
+        "calls": 1.8953,
+        "cost": 2.7008,
+        "brier": 1.0702661081608007,
+        "ece": 0.4518867120385395,
+        "selective": {
+          "0.5": {
+            "coverage": 0.69025,
+            "risk": 0.706483158275987,
+            "errors": 9753
+          },
+          "0.7": {
+            "coverage": 0.5989,
+            "risk": 0.7075471698113207,
+            "errors": 8475
+          },
+          "0.8": {
+            "coverage": 0.54945,
+            "risk": 0.702884702884703,
+            "errors": 7724
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.3225,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.9253523466647526,
+        "ece": 0.1556005253945881,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.05730089272695955,
+          -0.04529910727304045
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.27905,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.9525012480229287,
+        "ece": 0.31666759349611656,
+        "selective": {
+          "0.5": {
+            "coverage": 0.68325,
+            "risk": 0.6802049030369557,
+            "errors": 9295
+          },
+          "0.7": {
+            "coverage": 0.17245,
+            "risk": 0.7228182081762831,
+            "errors": 2493
+          },
+          "0.8": {
+            "coverage": 0.05995,
+            "risk": 0.920767306088407,
+            "errors": 1104
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.01275381340586038,
+          -0.0029461865941396203
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.3187,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.8840939666979463,
+        "ece": 0.26339086229222597,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6194,
+            "risk": 0.7021310946076849,
+            "errors": 8698
+          },
+          "0.7": {
+            "coverage": 0.224,
+            "risk": 0.4520089285714286,
+            "errors": 2025
+          },
+          "0.8": {
+            "coverage": 0.0703,
+            "risk": 0.6728307254623045,
+            "errors": 946
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.05206408994716935,
+          -0.04293591005283065
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.3264,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.8830302242417613,
+        "ece": 0.2386734956434123,
+        "selective": {
+          "0.5": {
+            "coverage": 0.4814,
+            "risk": 0.6959908599916909,
+            "errors": 6701
+          },
+          "0.7": {
+            "coverage": 0.15615,
+            "risk": 0.4226705091258406,
+            "errors": 1320
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.06095221722094601,
+          -0.04944778277905399
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.34755,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.9253284531798086,
+        "ece": 0.187717153216751,
+        "selective": {
+          "0.5": {
+            "coverage": 0.64775,
+            "risk": 0.6749517560787341,
+            "errors": 8744
+          },
+          "0.7": {
+            "coverage": 0.0328,
+            "risk": 0.8231707317073171,
+            "errors": 540
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.08184024870800438,
+          -0.07085975129199562
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.37735,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.875007584069957,
+        "ece": 0.3087457758001474,
+        "selective": {
+          "0.5": {
+            "coverage": 0.572,
+            "risk": 0.5382867132867133,
+            "errors": 6158
+          },
+          "0.7": {
+            "coverage": 0.4274,
+            "risk": 0.6166354702854469,
+            "errors": 5271
+          },
+          "0.8": {
+            "coverage": 0.336,
+            "risk": 0.6288690476190476,
+            "errors": 4226
+          },
+          "0.9": {
+            "coverage": 0.01635,
+            "risk": 0.7370030581039755,
+            "errors": 241
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.11121744083359934,
+          -0.10108255916640065
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.28645,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8974071567459396,
+        "ece": 0.38295718794021083,
+        "selective": {
+          "0.5": {
+            "coverage": 0.70995,
+            "risk": 0.6948376646242693,
+            "errors": 9866
+          },
+          "0.7": {
+            "coverage": 0.3798,
+            "risk": 0.49934175882043186,
+            "errors": 3793
+          },
+          "0.8": {
+            "coverage": 0.28765,
+            "risk": 0.5638797149313401,
+            "errors": 3244
+          },
+          "0.9": {
+            "coverage": 0.0153,
+            "risk": 0.48692810457516345,
+            "errors": 149
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.01993196256218177,
+          -0.01056803743781823
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.37525,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.8278059938489226,
+        "ece": 0.289197817965713,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7228,
+            "risk": 0.5787908135030437,
+            "errors": 8367
+          },
+          "0.7": {
+            "coverage": 0.28145,
+            "risk": 0.40966423876354596,
+            "errors": 2306
+          },
+          "0.8": {
+            "coverage": 0.18135,
+            "risk": 0.5743038323683485,
+            "errors": 2083
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.10921768689620345,
+          -0.09888231310379655
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.32035,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8920701241775513,
+        "ece": 0.34666486012588293,
+        "selective": {
+          "0.5": {
+            "coverage": 0.76665,
+            "risk": 0.6707754516402531,
+            "errors": 10285
+          },
+          "0.7": {
+            "coverage": 0.29625,
+            "risk": 0.45873417721518983,
+            "errors": 2718
+          },
+          "0.8": {
+            "coverage": 0.19485,
+            "risk": 0.43187066974595845,
+            "errors": 1683
+          },
+          "0.9": {
+            "coverage": 0.0174,
+            "risk": 0.3706896551724138,
+            "errors": 129
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.053283200961689314,
+          -0.045016799038310684
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.37535,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.898570636671246,
+        "ece": 0.2877960583276495,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6954,
+            "risk": 0.6283433994823123,
+            "errors": 8739
+          },
+          "0.7": {
+            "coverage": 0.3807,
+            "risk": 0.6769109535066982,
+            "errors": 5154
+          },
+          "0.8": {
+            "coverage": 0.23595,
+            "risk": 0.809493536766264,
+            "errors": 3820
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.10964343338839379,
+          -0.09865656661160623
+        ]
+      }
+    }
+  },
+  "reverse-2311": {
+    "hindsight_any_correct": 0.6282,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.29085,
+        "calls": 1.3571,
+        "cost": 2.2378,
+        "brier": 1.1552605535350786,
+        "ece": 0.5355999490884574,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7575,
+            "risk": 0.7307590759075908,
+            "errors": 11071
+          },
+          "0.7": {
+            "coverage": 0.74615,
+            "risk": 0.7332305836628024,
+            "errors": 10942
+          },
+          "0.8": {
+            "coverage": 0.74615,
+            "risk": 0.7332305836628024,
+            "errors": 10942
+          },
+          "0.9": {
+            "coverage": 0.315,
+            "risk": 0.8266666666666667,
+            "errors": 5208
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.026657029744097976,
+          -0.016542970255902026
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.26925,
+        "calls": 1.89615,
+        "cost": 2.709,
+        "brier": 1.073243746962831,
+        "ece": 0.45454964571310774,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6906,
+            "risk": 0.7096727483347813,
+            "errors": 9802
+          },
+          "0.7": {
+            "coverage": 0.60395,
+            "risk": 0.7110687970858515,
+            "errors": 8589
+          },
+          "0.8": {
+            "coverage": 0.55445,
+            "risk": 0.7069167643610785,
+            "errors": 7839
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.32365,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.9257358527056058,
+        "ece": 0.15453711181244106,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.06037799907618324,
+          -0.04842200092381675
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.2807,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.9524960336176471,
+        "ece": 0.3150217784292513,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6901,
+            "risk": 0.6816403419794232,
+            "errors": 9408
+          },
+          "0.7": {
+            "coverage": 0.17235,
+            "risk": 0.7272991006672469,
+            "errors": 2507
+          },
+          "0.8": {
+            "coverage": 0.0581,
+            "risk": 0.9156626506024097,
+            "errors": 1064
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.0163446096567535,
+          -0.006555390343246502
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.3169,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.8837750828450744,
+        "ece": 0.2664598246799876,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6282,
+            "risk": 0.7074180197389366,
+            "errors": 8888
+          },
+          "0.7": {
+            "coverage": 0.224,
+            "risk": 0.45334821428571426,
+            "errors": 2031
+          },
+          "0.8": {
+            "coverage": 0.07475,
+            "risk": 0.6655518394648829,
+            "errors": 995
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.052155544255098565,
+          -0.04314445574490143
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.3298,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.8799638503671791,
+        "ece": 0.23550746054773516,
+        "selective": {
+          "0.5": {
+            "coverage": 0.48455,
+            "risk": 0.6912599318955732,
+            "errors": 6699
+          },
+          "0.7": {
+            "coverage": 0.1547,
+            "risk": 0.40853264382676147,
+            "errors": 1264
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.06625579148047148,
+          -0.054844208519528516
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.34495,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.9281458670132386,
+        "ece": 0.18990128287266278,
+        "selective": {
+          "0.5": {
+            "coverage": 0.6464,
+            "risk": 0.6826268564356436,
+            "errors": 8825
+          },
+          "0.7": {
+            "coverage": 0.0329,
+            "risk": 0.8297872340425532,
+            "errors": 546
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.08116128728082841,
+          -0.07023871271917159
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.37865,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8762837679384536,
+        "ece": 0.31341469231008057,
+        "selective": {
+          "0.5": {
+            "coverage": 0.578,
+            "risk": 0.5397923875432526,
+            "errors": 6240
+          },
+          "0.7": {
+            "coverage": 0.43055,
+            "risk": 0.6239693415398908,
+            "errors": 5373
+          },
+          "0.8": {
+            "coverage": 0.34195,
+            "risk": 0.6381049861090803,
+            "errors": 4364
+          },
+          "0.9": {
+            "coverage": 0.016,
+            "risk": 0.721875,
+            "errors": 231
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.11444749039317198,
+          -0.10435250960682801
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.2913,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.893648956346215,
+        "ece": 0.3793000563131299,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7144,
+            "risk": 0.6917693169092944,
+            "errors": 9884
+          },
+          "0.7": {
+            "coverage": 0.38235,
+            "risk": 0.49666535896429975,
+            "errors": 3798
+          },
+          "0.8": {
+            "coverage": 0.29205,
+            "risk": 0.558979626776237,
+            "errors": 3265
+          },
+          "0.9": {
+            "coverage": 0.01495,
+            "risk": 0.46488294314381273,
+            "errors": 139
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.02674315709410792,
+          -0.01735684290589208
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.37495,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.8232269322761695,
+        "ece": 0.2904195723121609,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7218,
+            "risk": 0.5803546688833472,
+            "errors": 8378
+          },
+          "0.7": {
+            "coverage": 0.2761,
+            "risk": 0.4009416877942774,
+            "errors": 2214
+          },
+          "0.8": {
+            "coverage": 0.1803,
+            "risk": 0.5637825845812534,
+            "errors": 2033
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.11079476102975375,
+          -0.10060523897024626
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.31355,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8950180831996079,
+        "ece": 0.35248167490360754,
+        "selective": {
+          "0.5": {
+            "coverage": 0.76675,
+            "risk": 0.6807955656993805,
+            "errors": 10440
+          },
+          "0.7": {
+            "coverage": 0.2895,
+            "risk": 0.46632124352331605,
+            "errors": 2700
+          },
+          "0.8": {
+            "coverage": 0.19495,
+            "risk": 0.43959989740959216,
+            "errors": 1714
+          },
+          "0.9": {
+            "coverage": 0.01865,
+            "risk": 0.3351206434316354,
+            "errors": 125
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.048398272405860254,
+          -0.040201727594139744
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.3786,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8976227729018085,
+        "ece": 0.29336297029877606,
+        "selective": {
+          "0.5": {
+            "coverage": 0.69845,
+            "risk": 0.6319707924690385,
+            "errors": 8828
+          },
+          "0.7": {
+            "coverage": 0.39015,
+            "risk": 0.6752531077790593,
+            "errors": 5269
+          },
+          "0.8": {
+            "coverage": 0.2409,
+            "risk": 0.8156911581569116,
+            "errors": 3930
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.11485896829930851,
+          -0.10384103170069149
+        ]
+      }
+    }
+  },
+  "reverse-2312": {
+    "hindsight_any_correct": 0.6336,
+    "policies": {
+      "nominal": {
+        "accuracy": 0.2981,
+        "calls": 1.36135,
+        "cost": 2.2463,
+        "brier": 1.1430565231369711,
+        "ece": 0.5293636492361142,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7578,
+            "risk": 0.7205067300079177,
+            "errors": 10920
+          },
+          "0.7": {
+            "coverage": 0.74625,
+            "risk": 0.7227470686767169,
+            "errors": 10787
+          },
+          "0.8": {
+            "coverage": 0.74625,
+            "risk": 0.7227470686767169,
+            "errors": 10787
+          },
+          "0.9": {
+            "coverage": 0.3191,
+            "risk": 0.8158884362268881,
+            "errors": 5207
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.025060280366875323,
+          -0.014839719633124675
+        ]
+      },
+      "mixed": {
+        "accuracy": 0.27815,
+        "calls": 1.9002,
+        "cost": 2.71185,
+        "brier": 1.0593573883189422,
+        "ece": 0.44515622682530703,
+        "selective": {
+          "0.5": {
+            "coverage": 0.69105,
+            "risk": 0.6971999131756024,
+            "errors": 9636
+          },
+          "0.7": {
+            "coverage": 0.6007,
+            "risk": 0.7000998834692858,
+            "errors": 8411
+          },
+          "0.8": {
+            "coverage": 0.55325,
+            "risk": 0.6965205603253501,
+            "errors": 7707
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_": {
+        "accuracy": 0.32125,
+        "calls": 0.0,
+        "cost": 0.0,
+        "brier": 0.9259284304544415,
+        "ece": 0.15684249278542128,
+        "selective": {
+          "0.5": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.04911326918086261,
+          -0.03708673081913739
+        ]
+      },
+      "fixed_0": {
+        "accuracy": 0.2812,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.946312648543578,
+        "ece": 0.3134703547787849,
+        "selective": {
+          "0.5": {
+            "coverage": 0.68765,
+            "risk": 0.6786882861921035,
+            "errors": 9334
+          },
+          "0.7": {
+            "coverage": 0.17075,
+            "risk": 0.7103953147877013,
+            "errors": 2426
+          },
+          "0.8": {
+            "coverage": 0.05635,
+            "risk": 0.8881987577639752,
+            "errors": 1001
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.007997730103538277,
+          0.0018977301035382759
+        ]
+      },
+      "fixed_1": {
+        "accuracy": 0.32015,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.8768243335939729,
+        "ece": 0.26207639980098363,
+        "selective": {
+          "0.5": {
+            "coverage": 0.62605,
+            "risk": 0.7024998003354365,
+            "errors": 8796
+          },
+          "0.7": {
+            "coverage": 0.22125,
+            "risk": 0.4451977401129944,
+            "errors": 1970
+          },
+          "0.8": {
+            "coverage": 0.07195,
+            "risk": 0.6441973592772758,
+            "errors": 927
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.04646822393477057,
+          -0.037531776065229436
+        ]
+      },
+      "fixed_2": {
+        "accuracy": 0.32545,
+        "calls": 1.0,
+        "cost": 1.0,
+        "brier": 0.8810673905471316,
+        "ece": 0.23902288005373604,
+        "selective": {
+          "0.5": {
+            "coverage": 0.4825,
+            "risk": 0.6981347150259067,
+            "errors": 6737
+          },
+          "0.7": {
+            "coverage": 0.15125,
+            "risk": 0.4105785123966942,
+            "errors": 1242
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.053020568641497026,
+          -0.04157943135850298
+        ]
+      },
+      "fixed_3": {
+        "accuracy": 0.3425,
+        "calls": 1.0,
+        "cost": 2.0,
+        "brier": 0.9264615118495944,
+        "ece": 0.1925425904572519,
+        "selective": {
+          "0.5": {
+            "coverage": 0.65035,
+            "risk": 0.6806335050357499,
+            "errors": 8853
+          },
+          "0.7": {
+            "coverage": 0.03155,
+            "risk": 0.8399366085578447,
+            "errors": 530
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.06975364354619906,
+          -0.05894635645380095
+        ]
+      },
+      "fixed_01": {
+        "accuracy": 0.3865,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8641346754678995,
+        "ece": 0.30904943343406727,
+        "selective": {
+          "0.5": {
+            "coverage": 0.5763,
+            "risk": 0.5274162762450113,
+            "errors": 6079
+          },
+          "0.7": {
+            "coverage": 0.426,
+            "risk": 0.6097417840375587,
+            "errors": 5195
+          },
+          "0.8": {
+            "coverage": 0.34115,
+            "risk": 0.6227465924080317,
+            "errors": 4249
+          },
+          "0.9": {
+            "coverage": 0.0159,
+            "risk": 0.6477987421383649,
+            "errors": 206
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.11343688941538896,
+          -0.10326311058461105
+        ]
+      },
+      "fixed_02": {
+        "accuracy": 0.2932,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.886403465036438,
+        "ece": 0.37518906532349755,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7128,
+            "risk": 0.6889029180695847,
+            "errors": 9821
+          },
+          "0.7": {
+            "coverage": 0.3756,
+            "risk": 0.4846911608093717,
+            "errors": 3641
+          },
+          "0.8": {
+            "coverage": 0.28445,
+            "risk": 0.5493056776234839,
+            "errors": 3125
+          },
+          "0.9": {
+            "coverage": 0.01325,
+            "risk": 0.4226415094339623,
+            "errors": 112
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.019772935179063467,
+          -0.010327064820936531
+        ]
+      },
+      "fixed_12": {
+        "accuracy": 0.379,
+        "calls": 2.0,
+        "cost": 2.0,
+        "brier": 0.8168411767337929,
+        "ece": 0.2851166317679149,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7201,
+            "risk": 0.5783918900152756,
+            "errors": 8330
+          },
+          "0.7": {
+            "coverage": 0.2733,
+            "risk": 0.3953530918404683,
+            "errors": 2161
+          },
+          "0.8": {
+            "coverage": 0.17725,
+            "risk": 0.5562764456981664,
+            "errors": 1972
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.10591359374567916,
+          -0.09578640625432083
+        ]
+      },
+      "fixed_13": {
+        "accuracy": 0.31985,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8855287695809321,
+        "ece": 0.3458823879785146,
+        "selective": {
+          "0.5": {
+            "coverage": 0.7693,
+            "risk": 0.6732744053035227,
+            "errors": 10359
+          },
+          "0.7": {
+            "coverage": 0.28935,
+            "risk": 0.45325730084672544,
+            "errors": 2623
+          },
+          "0.8": {
+            "coverage": 0.19115,
+            "risk": 0.42662830238032956,
+            "errors": 1631
+          },
+          "0.9": {
+            "coverage": 0.01695,
+            "risk": 0.327433628318584,
+            "errors": 111
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.04576588792037226,
+          -0.03763411207962774
+        ]
+      },
+      "fixed_23": {
+        "accuracy": 0.3802,
+        "calls": 2.0,
+        "cost": 3.0,
+        "brier": 0.8947588273653102,
+        "ece": 0.2901820620038448,
+        "selective": {
+          "0.5": {
+            "coverage": 0.69515,
+            "risk": 0.6284255196720132,
+            "errors": 8737
+          },
+          "0.7": {
+            "coverage": 0.3861,
+            "risk": 0.6787101787101787,
+            "errors": 5241
+          },
+          "0.8": {
+            "coverage": 0.24115,
+            "risk": 0.8158822309765705,
+            "errors": 3935
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "risk": null,
+            "errors": 0
+          }
+        },
+        "paired_mixed_gain95": [
+          -0.10753526283684013,
+          -0.09656473716315987
+        ]
+      }
+    }
+  }
+}

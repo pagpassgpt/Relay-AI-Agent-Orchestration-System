@@ -1,0 +1,11 @@
+........................................................................ [ 84%]
+.............                                                            [100%]
+85 passed in 29.19s
+PASS: desktop review, decision persistence, mobile monitor and overflow checks
+PASS: interactive canary investigation
+PASS: 8 scenarios, both slider endpoints, 360 px viewport
+PASS: 16 offline replays and 375px viewport
+PASS: isolated CSV runner
+All checks passed!
+32 files already formatted
+PASS: byte-identical rerun of held-out and clustered trials

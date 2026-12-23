@@ -1,0 +1,48 @@
+{
+  "threshold": 0.07740000000000004,
+  "batch": 500,
+  "domains": {
+    "iid": {
+      "batches_flagged": 1,
+      "batches": 100,
+      "confidence": {
+        "coverage": 0.6511,
+        "errors": 3203,
+        "risk": 0.09838734449393334
+      },
+      "guarded": {
+        "coverage": 0.64486,
+        "errors": 3167,
+        "risk": 0.09822287008032751
+      }
+    },
+    "known_shift": {
+      "batches_flagged": 9,
+      "batches": 100,
+      "confidence": {
+        "coverage": 0.48866,
+        "errors": 5673,
+        "risk": 0.2321859779806
+      },
+      "guarded": {
+        "coverage": 0.44474,
+        "errors": 5156,
+        "risk": 0.23186580923685748
+      }
+    },
+    "reverse": {
+      "batches_flagged": 100,
+      "batches": 100,
+      "confidence": {
+        "coverage": 0.55398,
+        "errors": 19586,
+        "risk": 0.7071013393985343
+      },
+      "guarded": {
+        "coverage": 0.0,
+        "errors": 0,
+        "risk": null
+      }
+    }
+  }
+}

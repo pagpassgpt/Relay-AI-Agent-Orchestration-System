@@ -1,0 +1,239 @@
+[
+  {
+    "segment": 0,
+    "events": 1,
+    "correct_so_far": 1,
+    "last_observation": {
+      "prediction": 0,
+      "confidence": 0.6495388122778244,
+      "review": true,
+      "remaining": 0,
+      "trace": [
+        {
+          "role": "cpu",
+          "value": 1,
+          "remaining": 2,
+          "expected_gain": 0.25858462787523195
+        },
+        {
+          "role": "database",
+          "value": 2,
+          "remaining": 0,
+          "expected_gain": 0.13553819694554037
+        }
+      ],
+      "expert": 81,
+      "sequence": 0,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 0,
+    "events": 50,
+    "correct_so_far": 32,
+    "last_observation": {
+      "prediction": 0,
+      "confidence": 0.6635207714572504,
+      "review": true,
+      "remaining": 1,
+      "trace": [
+        {
+          "role": "deploy",
+          "value": 3,
+          "remaining": 1,
+          "expected_gain": 0.14561759295991528
+        }
+      ],
+      "expert": 0,
+      "sequence": 49,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 0,
+    "events": 200,
+    "correct_so_far": 158,
+    "last_observation": {
+      "prediction": 3,
+      "confidence": 0.8390852293559666,
+      "review": true,
+      "remaining": 1,
+      "trace": [
+        {
+          "role": "deploy",
+          "value": 2,
+          "remaining": 1,
+          "expected_gain": 0.14561759295991528
+        }
+      ],
+      "expert": 0,
+      "sequence": 199,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 1,
+    "events": 1,
+    "correct_so_far": 0,
+    "last_observation": {
+      "prediction": 0,
+      "confidence": 0.3626509366201132,
+      "review": true,
+      "remaining": 0,
+      "trace": [
+        {
+          "role": "cpu",
+          "value": 1,
+          "remaining": 2,
+          "expected_gain": 0.30401826380315133
+        },
+        {
+          "role": "deploy",
+          "value": 1,
+          "remaining": 0,
+          "expected_gain": 0.030225021927455797
+        }
+      ],
+      "expert": 0,
+      "sequence": 200,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 1,
+    "events": 50,
+    "correct_so_far": 25,
+    "last_observation": {
+      "prediction": 1,
+      "confidence": 0.9110217475878141,
+      "review": false,
+      "remaining": 2,
+      "trace": [
+        {
+          "role": "network",
+          "value": 2,
+          "remaining": 2,
+          "expected_gain": 0.015063234739783549
+        }
+      ],
+      "expert": 20,
+      "sequence": 249,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 1,
+    "events": 200,
+    "correct_so_far": 139,
+    "last_observation": {
+      "prediction": 2,
+      "confidence": 0.7273295222968743,
+      "review": true,
+      "remaining": 0,
+      "trace": [
+        {
+          "role": "database",
+          "value": 2,
+          "remaining": 1,
+          "expected_gain": 0.025269670941442057
+        },
+        {
+          "role": "cpu",
+          "value": 2,
+          "remaining": 0,
+          "expected_gain": 0.1135722339440618
+        }
+      ],
+      "expert": 47,
+      "sequence": 399,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 2,
+    "events": 1,
+    "correct_so_far": 0,
+    "last_observation": {
+      "prediction": 1,
+      "confidence": 0.529790883067454,
+      "review": true,
+      "remaining": 0,
+      "trace": [
+        {
+          "role": "network",
+          "value": 1,
+          "remaining": 2,
+          "expected_gain": 0.01499106719452592
+        },
+        {
+          "role": "deploy",
+          "value": 1,
+          "remaining": 0,
+          "expected_gain": 0.13920482709004506
+        }
+      ],
+      "expert": 47,
+      "sequence": 400,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 2,
+    "events": 50,
+    "correct_so_far": 23,
+    "last_observation": {
+      "prediction": 2,
+      "confidence": 0.7655352514586846,
+      "review": true,
+      "remaining": 0,
+      "trace": [
+        {
+          "role": "network",
+          "value": 1,
+          "remaining": 2,
+          "expected_gain": 0.28592066260124344
+        },
+        {
+          "role": "database",
+          "value": 1,
+          "remaining": 0,
+          "expected_gain": 0.004361753319415018
+        }
+      ],
+      "expert": 0,
+      "sequence": 449,
+      "mode": "shadow",
+      "authorized": false
+    }
+  },
+  {
+    "segment": 2,
+    "events": 200,
+    "correct_so_far": 146,
+    "last_observation": {
+      "prediction": 2,
+      "confidence": 0.7943109405675934,
+      "review": true,
+      "remaining": 1,
+      "trace": [
+        {
+          "role": "deploy",
+          "value": 1,
+          "remaining": 1,
+          "expected_gain": 0.23686972857650657
+        }
+      ],
+      "expert": 60,
+      "sequence": 599,
+      "mode": "shadow",
+      "authorized": false
+    }
+  }
+]

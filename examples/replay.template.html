@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Relay / Release lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f1;color:#182620;font:15px/1.48 system-ui,sans-serif;--green:#176653;--edge:#d8dfda;--rust:#b13f22}
+nav{background:#122d27;color:white}nav>div,main{max-width:1190px;margin:auto;padding:19px 36px}
+.flex,nav>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:760;font-size:24px;letter-spacing:-1.2px}.sub{color:#b7ccc4}.mono,small,summary{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}
+.end{margin-left:auto}.active{color:#c6fa9b}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,45px);letter-spacing:-1.9px;line-height:1.15;margin:10px 0}h2{font-size:20px;letter-spacing:-.55px}h3{font-size:16px}p{color:#53665f}.top{margin:16px 0 26px}
+button,select{font:inherit;font-weight:600;border:1px solid var(--edge);color:inherit;background:white;padding:10px 15px;border-radius:8px;cursor:pointer}
+select{display:block;margin-top:6px;min-width:215px}button:hover{border-color:#25785c}button[aria-pressed=true]{background:#1a4738;color:white;border-color:#1a4738}button:focus-visible,select:focus-visible{outline:3px solid #53a885}
+.grid{display:grid;grid-template-columns:1.52fr 1fr;gap:18px}section{border:1px solid var(--edge);background:white;border-radius:16px;padding:24px;min-width:0}
+.dark{background:#14372e;color:white;border:0;display:flex;flex-direction:column;gap:11px}.dark p{color:#d4e5df}.dark h2{font-size:33px;line-height:1.15;letter-spacing:-1px}
+.tag{border-radius:5px;background:#e7f5e9;padding:5px 9px;color:var(--green);font-size:12px;font-weight:660}
+.big{font-size:38px;font-weight:680;letter-spacing:-1.6px}.row{display:grid;grid-template-columns:90px 1fr 78px;align-items:center;gap:12px;margin:12px 0;font-weight:640}
+.track{height:17px;background:#eff2ef;border-radius:4px;position:relative}.bar{height:100%;background:#298168;border-radius:4px;transition:width .35s}.orange{background:#e47144}.number{text-align:right;font-variant-numeric:tabular-nums}
+hr{border:none;border-top:1px solid var(--edge);margin:18px 0}.dark hr{border-color:#416258;margin:4px 0}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.actions button{font-size:13px;flex:auto}
+#fault{background:none;color:#e0f2e6;border:1px solid #628577;font-size:13px;margin-top:auto}#fault[aria-pressed=true]{color:#ffdbb9;border-color:#f9a775}
+.trace{margin-top:18px}.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.agent{background:#f4f7f3;border:1px solid #e5ebe5;padding:16px;border-radius:10px}.agent h3{margin:7px 0}.agent p,.hint{font-size:13px}.agent small{color:#38705c}.muted{opacity:.65}
+details{margin-top:16px}summary{cursor:pointer;color:var(--green)}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#eef3ef;border-radius:12px}
+footer{padding:18px 0;color:#53665f;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.agents{grid-template-columns:1fr 1fr}nav>div,main{padding:16px}.top .end{margin-left:0}section{padding:18px}.row{grid-template-columns:62px 1fr 64px;font-size:13px}.sub{display:none}}
+@media(max-width:450px){.agents{grid-template-columns:1fr}.mono{font-size:10px}.big{font-size:32px}}
+</style></head>
+<body>
+<nav><div><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 18H12L21 7H31M12 18L21 29H31" stroke="#82bcae" stroke-width="3"/><g fill="#c6fa9b"><circle cx="5" cy="18" r="4"/><circle cx="30" cy="7" r="4"/><circle cx="30" cy="29" r="4"/></g></svg><span class="logo">Relay</span><span class="sub"> / &nbsp; Release lab</span><span class="mono end active">● &nbsp; Offline replay</span></div></nav>
+<main>
+<div class="flex top"><div><div class="mono">Checkout &nbsp; / &nbsp; Canary deployment</div><h1>Is it safe to expand the rollout?</h1><p>Compare service-wide monitoring with a release-by-release investigation.</p></div>
+<label class="end"><span class="mono">Incident scenario</span><select id="case"></select></label></div>
+<div class="grid">
+<section><div class="flex"><h2>Request errors</h2><span class="tag end" id="sample"></span></div>
+<div class="flex"><div class="big" id="rate"></div><p>across all requests</p><span class="end mono">2% alert threshold</span></div>
+<hr>
+<div id="bars"></div>
+<p class="hint" id="gap"></p>
+<div class="actions"><button id="base">Aggregate only</button><button id="full">With release specialist</button></div>
+</section>
+<section class="dark" aria-live="polite"><div class="mono active" id="status"></div><h2 id="decision"></h2><p id="reason"></p><hr><p id="contrast"></p><button id="fault"></button></section>
+</div>
+<section class="trace"><div class="flex"><h2>Supervisor assignments</h2><span class="mono end" id="count"></span></div>
+<div class="agents" id="agents"></div>
+<details><summary>Inspect recorded input, tool outputs and gate decision</summary><pre id="raw"></pre></details></section>
+<footer>16 recorded LangGraph runs · Synthetic traffic · Rules mode with empty or unavailable history · Advisory only</footer>
+</main>
+<script>
+const cases=/*DATA*/;
+const $=id=>document.getElementById(id);
+let release=true, fault=false;
+for(const item of cases)$('case').add(new Option(item.name));
+function render(){
+ const c=cases[$('case').selectedIndex],i=c.input, pair=fault?2:0;
+ const r=c.outputs[pair+Number(release)], other=c.outputs[pair+Number(!release)];
+ const pct=(e,n)=>(e/n*100).toFixed(2)+'%';
+ const summary={monitor:'Monitor',investigate:'Investigate',rollback_review:'Review rollback'};
+ $('sample').textContent=i.requests.toLocaleString('en-US')+' requests';
+ $('rate').textContent=pct(i.errors,i.requests);
+ const stable=(i.errors-i.canary_errors)/(i.requests-i.canary_requests)*100,canary=i.canary_errors/i.canary_requests*100;
+ $('bars').replaceChildren();
+ for(const [label,value] of [['Stable',stable],['Canary',canary]]){
+  const row=document.createElement('div');row.className='row';
+  const name=document.createElement('span');name.textContent=label;
+  const track=document.createElement('div');track.className='track';
+  const bar=document.createElement('div');bar.className='bar'+(label==='Canary'?' orange':'');bar.style.width=(value/25*100)+'%';
+  const number=document.createElement('span');number.className='number';number.textContent=value.toFixed(2)+'%';
+  track.append(bar);row.append(name,track,number);$('bars').append(row)
+ }
+ $('gap').textContent='Scale 0–25% · '+i.canary_requests+' canary requests · Gap '+(canary-stable).toFixed(2)+' percentage points';
+ $('status').textContent=r.status==='review'?'Human review required':'Completed automatically';
+ $('decision').textContent=summary[r.decision];$('reason').textContent=r.reasons.join(' ')||r.summary;
+ $('contrast').textContent=(release?'Aggregate only':'With release specialist')+' → '+summary[other.decision]+' · '+(other.status==='review'?'Human review':'Automatic');
+ $('fault').textContent=fault?'Restore memory connection':'Simulate memory outage';
+ for(const [key,flag] of [['base',!release],['full',release],['fault',fault]])$(key).setAttribute('aria-pressed',String(flag));
+ $('count').textContent=r.results.length+' parallel checks  /  1 decision';
+ $('agents').replaceChildren();
+ for(const [role,label] of [['telemetry','Telemetry'],['changes','Change timing'],['release','Release cohorts'],['history','Memory']]){
+  const a=r.results.find(x=>x.role===role), card=document.createElement('div');card.className='agent'+(a?'':' muted');
+  for(const [tag,value] of [['small',a?a.fact.id:'Skipped'],['h3',label],['p',a?a.fact.text:'Cohort data withheld from this run.']]){
+   const node=document.createElement(tag);node.textContent=value;card.append(node)
+  }
+  $('agents').append(card)
+ }
+ const input={...i};if(!release){delete input.canary_requests;delete input.canary_errors}
+ $('raw').textContent=JSON.stringify({input,report:r},null,2)
+}
+$('case').onchange=render;
+$('base').onclick=()=>{release=false;render()};
+$('full').onclick=()=>{release=true;render()};
+$('fault').onclick=()=>{fault=!fault;render()};
+render()
+</script></body></html>

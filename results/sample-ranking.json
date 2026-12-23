@@ -1,0 +1,30 @@
+{
+  "review_required": true,
+  "mode": "testbed",
+  "held_out": "ob",
+  "onset_source": "retrospective scan",
+  "window": [
+    1685202408,
+    1685202888
+  ],
+  "ranking": [
+    {
+      "service": "adservice",
+      "score": 0.5976833233874432,
+      "log_robust_deviation": 6.5991138199418415,
+      "log_mean_shift": 3.278169830361615
+    },
+    {
+      "service": "currencyservice",
+      "score": 0.005965931324948477,
+      "log_robust_deviation": 1.2114490121392132,
+      "log_mean_shift": 0.1482180671618412
+    },
+    {
+      "service": "PassthroughCluster",
+      "score": 0.0,
+      "log_robust_deviation": 0.0,
+      "log_mean_shift": 0.0
+    }
+  ]
+}

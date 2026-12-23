@@ -1,0 +1,11 @@
+{
+  "mode": "rules, empty history stub, in-process graph only",
+  "cases": 320,
+  "mismatches": 0,
+  "counts": {
+    "review": 208,
+    "completed": 112
+  },
+  "p50_ms": 19.461,
+  "p95_ms": 40.516
+}
