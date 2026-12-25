@@ -1,6 +1,7 @@
 *
 !app
 !tests
+!fixtures
 !requirements.txt
 !evaluate.py
 !learn.py
