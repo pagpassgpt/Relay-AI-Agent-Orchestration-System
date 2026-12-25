@@ -1,0 +1,35 @@
+{
+  "note": "Recorded keyless traces for demo and replay mode. These are grounded fixtures, not live provider measurements.",
+  "cases": [
+    {
+      "provider": "openai",
+      "contract": "Plan",
+      "match": {"service": "checkout"},
+      "reasoning": "Canary counts exist, so keep telemetry, history, timing, release and metric ranking.",
+      "output": {
+        "tasks": {
+          "telemetry": "Check error rate, sample size and latency.",
+          "history": "Find related reviewed incidents for this service.",
+          "changes": "Compare deployment and incident timing.",
+          "release": "Compare canary and stable error proportions.",
+          "rca": "Rank services from the metric snapshot."
+        },
+        "unsure": false
+      }
+    },
+    {
+      "provider": "anthropic",
+      "contract": "Assessment",
+      "match": {"fact_id": "T1"},
+      "reasoning": "T1 reports the observed error rate and p95. Copy the tool finding.",
+      "output": {"fact_id": "T1", "finding": "within_limits", "unsure": false}
+    },
+    {
+      "provider": "anthropic",
+      "contract": "Assessment",
+      "match": {"fact_id": "R1"},
+      "reasoning": "R1 Wilson bounds show a canary regression. Finding must stay release_review.",
+      "output": {"fact_id": "R1", "finding": "release_review", "unsure": false}
+    }
+  ]
+}

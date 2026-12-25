@@ -1,6 +1,6 @@
 # Verification record
 
-The local run used Python 3.12, LangGraph 1.3.5, PostgreSQL 16.2, Redis 6.2.14, ChromaDB 1.5.9 and Celery 5.7.0. Service processes ran directly on loopback. The Compose definition targets Redis 7 and PostgreSQL 16. Docker was unavailable. The container build and hosted GitHub Actions workflow remain unverified.
+The original local run used Python 3.12, LangGraph 1.3.5, PostgreSQL 16.2, Redis 6.2.14, ChromaDB 1.5.9 and Celery 5.7.0. Service processes ran directly on loopback. The Compose definition targets Redis 7 and PostgreSQL 16. A later GitHub Actions run on `main` built the Compose stack and passed the hosted workflow. See [EVALUATION.md](EVALUATION.md) for the frozen agent comparison.
 
 | Check | Observed result |
 | --- | --- |

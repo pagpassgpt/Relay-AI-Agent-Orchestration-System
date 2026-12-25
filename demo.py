@@ -1,26 +1,34 @@
-"""Offline demo of separate deterministic and experimental decisions."""
+"""Offline demo of rules, recorded multi-agent traces and the research router."""
 
 import json
 from pathlib import Path
 
 from app.graph import build
+from app.replay_models import ReplayModels
 from app.router import Specialist, investigate
+
+ITEM = {
+    "service": "checkout",
+    "question": "Is this deploy contributing to failures?",
+    "requests": 10000,
+    "errors": 150,
+    "p95_ms": 384,
+    "deploy_minutes_ago": 18,
+    "onset_minutes_ago": 9,
+    "canary_requests": 500,
+    "canary_errors": 100,
+    "metrics": {
+        "checkout": {"error_ppm": 200000, "latency_ms": 384, "cpu_ppm": 810000},
+        "payments": {"error_ppm": 4000, "latency_ms": 180, "cpu_ppm": 220000},
+        "catalog": {"error_ppm": 3000, "latency_ms": 140, "cpu_ppm": 180000},
+    },
+}
 
 
 def main():
-    item = {
-        "service": "checkout",
-        "question": "Is this deploy contributing to failures?",
-        "requests": 10000,
-        "errors": 150,
-        "p95_ms": 384,
-        "deploy_minutes_ago": 18,
-        "onset_minutes_ago": 9,
-        "canary_requests": 500,
-        "canary_errors": 100,
-    }
-    graph = build(None, lambda _: [], budget=4)
-    result = graph.invoke({"incident": item})["report"]
+    rules = build(None, lambda _: [], budget=4).invoke({"incident": ITEM})["report"]
+    replay = ReplayModels()
+    traced = build(replay, lambda _: []).invoke({"incident": ITEM})["report"]
     model = json.loads(Path("results/mixed.json").read_text())
     tools = [
         Specialist(name, c, lambda value=v: value)
@@ -28,7 +36,12 @@ def main():
     ]
     print(
         json.dumps(
-            {"incident": result, "separate_simulation": investigate(model, 1, tools)},
+            {
+                "rules": rules,
+                "replay": traced,
+                "replay_calls": len(replay.calls),
+                "separate_simulation": investigate(model, 1, tools),
+            },
             indent=2,
         )
     )

@@ -63,6 +63,9 @@ services:
     environment:
       <<: *common
       MODE: ${MODE:-rules}
+      RELAY_INTERRUPT: ${RELAY_INTERRUPT:-1}
+      RELAY_CHECKPOINT: ${RELAY_CHECKPOINT:-postgres}
+      RELAY_EMBEDDING: ${RELAY_EMBEDDING:-hybrid}
       RELAY_PROBE_BUDGET: ${RELAY_PROBE_BUDGET:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}

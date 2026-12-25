@@ -14,10 +14,12 @@ jobs:
       - run: |
           cp .env.example .env
           docker compose up -d --build --wait
-          pip install -r requirements.txt pytest ruff playwright
+          pip install -r requirements.txt pytest pytest-cov ruff mypy playwright
           python -m playwright install --with-deps chromium
-          ruff check app tests experiments *.py
-          ruff format --check app tests experiments *.py
+          ruff check app tests experiments scripts *.py
+          ruff format --check app tests experiments scripts *.py
+          mypy app --ignore-missing-imports
+          python scripts/evaluate_agents.py
           python tests/replay_browser.py
           python tests/lab_browser.py
           python report.py
@@ -34,7 +36,7 @@ jobs:
           diff -u docs/heldout.json /tmp/heldout.json
           python cluster_check.py > /tmp/cluster.json
           diff -u docs/cluster.json /tmp/cluster.json
-          python -m pytest -q
+          python -m pytest -q --cov=app --cov-fail-under=88
           python evaluate.py
           docker compose exec -T -u root api pip install pytest
           docker compose exec -T -e STACK_URL=http://127.0.0.1:8080 api python -m pytest tests/test_stack.py -q

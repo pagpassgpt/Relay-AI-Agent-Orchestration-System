@@ -19,9 +19,11 @@ Include one reproducible input, expected output and test command. Identify any n
 ## Verification
 
 ~~~sh
-ruff check app tests *.py
-ruff format --check app tests *.py
-python -m pytest -q
+ruff check app tests scripts *.py
+ruff format --check app tests scripts *.py
+mypy app --ignore-missing-imports
+python -m pytest -q --cov=app
+python scripts/evaluate_agents.py
 python evaluate.py
 python study.py
 python tests/replay_browser.py

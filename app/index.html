@@ -286,6 +286,7 @@
                 <option>Healthy window</option>
                 <option>Insufficient traffic</option>
                 <option>Hidden canary failure</option>
+                <option>Metric ranking snapshot</option>
               </select></label
             >
             <label
@@ -330,6 +331,14 @@ Is the checkout release affecting customers?</textarea
         <section id="human" hidden>
           <h2>Record human decision</h2>
           <form id="resolve">
+            <label
+              >Action<select name="action">
+                <option>approve</option>
+                <option>reject</option>
+                <option>redirect</option>
+                <option>context</option>
+              </select></label
+            >
             <label
               >Disposition<select name="decision">
                 <option>investigate</option>
@@ -404,6 +413,7 @@ Is the checkout release affecting customers?</textarea
               [4800, 312, 920, 24, 16],
               [4800, 3, 212, "", ""],
               [36, 1, "", "", ""],
+              [10000, 150, 384, 18, 9, 500, 100],
               [10000, 150, 384, 18, 9, 500, 100],
             ][$("example").selectedIndex][i] ?? ""),
       );
@@ -487,6 +497,23 @@ Is the checkout release affecting customers?</textarea
           row.attempts,
         "muted",
       );
+      if (r.ranking) {
+        el("h3", s, "Root-cause ranking");
+        r.ranking.slice(0, 3).forEach((row, i) =>
+          el("p", s, i + 1 + ". " + row.service + " · score " + row.score, "muted"),
+        );
+      }
+      if (r.sequential) {
+        el("h3", s, "Sequential release evidence");
+        el("p", s, r.sequential.text);
+      }
+      if (r.confidence != null) el("p", s, "Hand-off confidence · " + r.confidence, "muted");
+      if (r.cost) el("p", s, "Estimated cost · $" + r.cost.usd + " · " + r.cost.input_tokens + " in / " + r.cost.output_tokens + " out", "muted");
+      if (r.traces) {
+        const d = el("details", s, "");
+        el("summary", d, "Agent traces");
+        el("pre", d, JSON.stringify(r.traces, null, 2));
+      }
       if (r.routing) {
         el("h3", s, `Evidence budget · ${r.routing.spent} / ${r.routing.budget}`);
         for (const step of r.routing.trace) el("p", s, step.reason + " · " + (step.selected.join(" + ") || "stop") + " · remaining " + step.remaining, "muted");
@@ -547,6 +574,13 @@ Is the checkout release affecting customers?</textarea
     $("start").onsubmit = safe(async () => {
       let data = Object.fromEntries(new FormData($("start")));
       for (const n of names) data[n] = data[n] === "" ? null : Number(data[n]);
+      if ($("example").selectedIndex === 4) {
+        data.metrics = {
+          checkout: { error_ppm: 200000, latency_ms: 920, cpu_ppm: 810000 },
+          payments: { error_ppm: 4000, latency_ms: 180, cpu_ppm: 220000 },
+          catalog: { error_ppm: 3000, latency_ms: 140, cpu_ppm: 180000 },
+        };
+      }
       let b = $("start").querySelector("button");
       b.disabled = true;
       try {

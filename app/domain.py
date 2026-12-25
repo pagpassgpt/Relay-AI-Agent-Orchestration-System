@@ -4,8 +4,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-Role = Literal["telemetry", "changes", "history", "release"]
+Role = Literal["telemetry", "changes", "history", "release", "rca"]
 Decision = Literal["monitor", "investigate", "rollback_review"]
+ReviewAction = Literal["approve", "reject", "redirect", "context"]
 
 
 class Strict(BaseModel):
@@ -22,6 +23,7 @@ class Incident(Strict):
     canary_errors: int | None = Field(default=None, ge=0)
     deploy_minutes_ago: int | None = Field(default=None, ge=0, le=525600)
     onset_minutes_ago: int | None = Field(default=None, ge=0, le=525600)
+    metrics: dict[str, dict[str, int]] | None = None
 
     @model_validator(mode="after")
     def check_counts(self):
@@ -36,12 +38,26 @@ class Incident(Strict):
             raise ValueError(
                 "Canary and stable cohorts must be nonempty and consistent with totals"
             )
+        if self.metrics is not None:
+            if not 1 <= len(self.metrics) <= 32:
+                raise ValueError("Provide 1 to 32 service metric rows")
+            for name, row in self.metrics.items():
+                if not name.isascii() or not name.replace("-", "").isalnum():
+                    raise ValueError("Use short alphanumeric service names in metrics")
+                if set(row) - {"error_ppm", "latency_ms", "cpu_ppm"} or not row:
+                    raise ValueError(
+                        "Metric rows need error_ppm, latency_ms or cpu_ppm"
+                    )
+                if any(type(v) is not int or v < 0 for v in row.values()):
+                    raise ValueError("Metric values must be nonnegative integers")
         return self
 
 
 class Review(Strict):
     decision: Decision | Literal["dismiss"]
     note: str = Field(min_length=8, max_length=500)
+    action: ReviewAction = "approve"
+    context: str | None = Field(default=None, max_length=500)
 
 
 class ModelOutput(Strict):
@@ -50,7 +66,7 @@ class ModelOutput(Strict):
 
 
 class Plan(ModelOutput):
-    tasks: dict[Role, str] = Field(min_length=1, max_length=4)
+    tasks: dict[Role, str] = Field(min_length=1, max_length=6)
     unsure: bool
 
 
@@ -68,13 +84,15 @@ class Assessment(ModelOutput):
         "service_review",
         "insufficient_review",
         "no_release_trigger",
+        "ranked",
+        "unranked",
     ]
     unsure: bool
 
 
 class Verdict(ModelOutput):
     decision: Decision
-    citations: list[str] = Field(min_length=1, max_length=4)
+    citations: list[str] = Field(min_length=1, max_length=6)
     unsure: bool
 
 
@@ -150,6 +168,8 @@ def observation(fact):
         return "timing_link" if fact["linked"] else "no_timing_link"
     if fact["id"] == "H1":
         return "prior_cases" if fact["matches"] else "no_match"
+    if fact["id"] == "A1":
+        return "ranked" if fact.get("ranking") else "unranked"
     if fact["id"] == "R1":
         if fact.get("sequential"):
             return fact["action"]

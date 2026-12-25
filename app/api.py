@@ -5,10 +5,11 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi import Path as RoutePath
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 
-from . import store, watches
+from . import audit, store, watches
 from .domain import Incident, Review
+from .observe import prometheus
 from .sequential import Batch
 
 
@@ -26,9 +27,9 @@ app = FastAPI(title="Relay incident desk", lifespan=lifespan)
 
 def require(name):
     def check(authorization: str = Header(default="")):
-        if not secrets.compare_digest(
-            authorization.encode(), ("Bearer " + os.environ[name]).encode()
-        ):
+        expected = ("Bearer " + os.environ[name]).encode()
+        got = authorization.encode()
+        if len(got) != len(expected) or not secrets.compare_digest(got, expected):
             raise HTTPException(401, "Invalid access token")
 
     return Depends(check)
@@ -44,11 +45,20 @@ def replay():
     return FileResponse(Path(__file__).with_name("replay.html"))
 
 
+@app.get("/metrics", include_in_schema=False)
+def metrics():
+    return PlainTextResponse(prometheus(), media_type="text/plain")
+
+
 @app.post("/runs", status_code=202, dependencies=[require("RELAY_TOKEN")])
 def create(item: Incident, idempotency_key: str = Header(min_length=1, max_length=100)):
     key = store.submit(idempotency_key, item.model_dump())
     if not key:
         raise HTTPException(409, "Key already used with different input")
+    try:
+        audit.record(key, "operator", "submit", {"service": item.service})
+    except Exception:
+        pass
     return {"id": key}
 
 
@@ -69,11 +79,31 @@ def read(key: str):
     }
 
 
+@app.get("/runs/{key}/audit", dependencies=[require("RELAY_TOKEN")])
+def run_audit(key: str):
+    if not store.get(key):
+        raise HTTPException(404, "Unknown run")
+    return audit.history(key)
+
+
 @app.post("/runs/{key}/review", dependencies=[require("REVIEW_TOKEN")])
 def review(key: str, item: Review):
-    if not store.resolve(key, item.model_dump()):
+    row = store.get(key)
+    if not row:
+        raise HTTPException(404, "Unknown run")
+    payload = item.model_dump(exclude_unset=True)
+    changed = (
+        store.begin_resume(key, payload)
+        if row.get("interrupt")
+        else store.resolve(key, payload)
+    )
+    if not changed:
         raise HTTPException(409, "Run is not awaiting review")
-    return {"id": key, "status": "completed"}
+    try:
+        audit.record(key, "reviewer", item.action, payload)
+    except Exception:
+        pass
+    return {"id": key, "status": "resuming" if row.get("interrupt") else "completed"}
 
 
 @app.post("/watches/{key}/batches", dependencies=[require("RELAY_TOKEN")])

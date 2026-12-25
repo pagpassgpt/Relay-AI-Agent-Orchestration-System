@@ -5,6 +5,7 @@ from math import isfinite
 from typing import Callable
 
 ROLES = ("telemetry", "changes", "release", "history")
+GRAPH_ROLES = ROLES + ("rca",)
 
 
 @dataclass(frozen=True)
@@ -71,6 +72,7 @@ def acquire(probes, required, budget, utility):
                     "changes": "C1",
                     "release": "R1",
                     "history": "H1",
+                    "rca": "A1",
                 }[r]
             ):
                 raise ValueError("invalid evidence identity")
@@ -94,7 +96,7 @@ def select_wave(tasks, results, budget):
     """Unit-cost incident probes. Policy inputs take priority over advisory context."""
     if type(budget) is not int or budget < 0:
         raise ValueError("invalid budget")
-    if not set(tasks) <= set(ROLES) or "telemetry" not in tasks:
+    if not set(tasks) <= set(GRAPH_ROLES) or "telemetry" not in tasks:
         raise ValueError("invalid specialist set")
     seen = {r["role"]: r["fact"] for r in results}
     if (
@@ -121,4 +123,6 @@ def select_wave(tasks, results, budget):
     )
     if elevated and "history" in tasks and "history" not in seen and remaining:
         return ["history"], [], "advisory context"
+    if elevated and "rca" in tasks and "rca" not in seen and remaining:
+        return ["rca"], [], "advisory ranking"
     return [], [], "stop"

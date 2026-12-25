@@ -26,7 +26,7 @@ Each row covers 2,000 simulated rollouts. **The tradeoff is time.** For small gl
 
 An OpenAI supervisor assigns work to Anthropic specialists. Tool results constrain every accepted finding. The final model ranks evidence and proposes a disposition. Python checks the proposal against the policy and renders cited observations directly. When a dependency fails, a finding conflicts or the evidence warrants intervention, the desk preserves the case for human review.
 
-The workflow runs in rules mode without keys. The architecture tests exercise the real graph with scripted model clients. With six simulated 40 ms calls, concurrency four yielded a median **1.80× paired speedup** over serial execution in 30 pairs. All 11 scripted faults reached review. [Timings and fault records](orchestration.json) include raw samples. Live model quality and latency remain unmeasured.
+The workflow runs in rules mode without keys. Set `MODE=replay` to exercise recorded supervisor and specialist traces without provider charges. The architecture tests exercise the real graph with scripted model clients. With six simulated 40 ms calls, concurrency four yielded a median **1.80× paired speedup** over serial execution in 30 pairs. All 11 scripted faults reached review. [Timings and fault records](orchestration.json) include raw samples. Live model quality and latency remain unmeasured.
 
 ### Follow a rollout
 
