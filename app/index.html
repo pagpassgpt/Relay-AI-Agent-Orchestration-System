@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Relay · Incident desk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f5f9;
+      color: #18243b;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #14213a;
+      color: white;
+    }
+    nav,
+    main {
+      max-width: 1220px;
+      margin: auto;
+      padding: 20px 32px;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    nav strong {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    nav span {
+      color: #c5cfe2;
+    }
+    .push {
+      margin-left: auto;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      letter-spacing: -1.2px;
+      font-size: 32px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    h3 {
+      font-size: 15px;
+      text-transform: capitalize;
+    }
+    main > .row {
+      margin: 10px 0 24px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    article,
+    section {
+      border: 1px solid #dce1eb;
+      border-radius: 15px;
+      background: white;
+      padding: 22px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    section + section,
+    article + article {
+      margin-top: 16px;
+    }
+    label,
+    small,
+    .muted {
+      font-size: 13px;
+      color: #5a6980;
+    }
+    label {
+      display: block;
+      margin: 12px 0 0;
+      font-weight: 550;
+    }
+    input,
+    textarea,
+    select,
+    button {
+      font: inherit;
+      border: 1px solid #cdd5e2;
+      border-radius: 8px;
+      padding: 10px;
+      background: white;
+      color: inherit;
+    }
+    input,
+    textarea,
+    select {
+      width: 100%;
+      margin-top: 5px;
+    }
+    textarea {
+      resize: vertical;
+    }
+    nav input {
+      width: 190px;
+      margin: 0;
+      background: #22324d;
+      border-color: #455675;
+      color: white;
+    }
+    nav input::placeholder {
+      color: #ccd6ee;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    .primary {
+      background: #3856d7;
+      border: none;
+      color: white;
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+    }
+    .two,
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 12px;
+    }
+    .cards {
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .card {
+      padding: 16px;
+      background: #f7f9ff;
+      border: 1px solid #dfe6f6;
+      border-radius: 11px;
+    }
+    .card p,
+    p {
+      margin-top: 10px;
+    }
+    .eyebrow,
+    code {
+      font: 600 12px monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #475fc1;
+    }
+    .tag {
+      padding: 5px 10px;
+      background: #e0f6ec;
+      color: #11684c;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .warn {
+      background: #fff4db;
+      color: #854408;
+      border-color: #f1d090;
+    }
+    #recent button {
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+    #err {
+      color: #ab3242;
+      margin-bottom: 15px;
+    }
+    details {
+      margin-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: #3856d7;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      main,
+      nav {
+        padding: 16px;
+      }
+      .push {
+        margin-left: 0;
+      }
+      nav input {
+        width: 100%;
+      }
+      aside {
+        display: contents;
+      }
+      #history {
+        order: 3;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <svg
+        width="34"
+        height="34"
+        viewBox="0 0 36 36"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M5 18H12L21 7H31M12 18L21 29H31"
+          stroke="#8ba5ff"
+          stroke-width="3"
+        />
+        <g fill="#76e7cb">
+          <circle cx="5" cy="18" r="4" />
+          <circle cx="30" cy="7" r="4" />
+          <circle cx="30" cy="29" r="4" />
+        </g></svg
+      ><strong>Relay</strong><span> / &nbsp; Incident desk</span>
+      <a style="color: #9cecd9" href="/observatory" target="_blank" rel="noopener">Observatory ↗</a>
+      <a style="color: #9cecd9" href="/replay" target="_blank" rel="noopener"
+        >Replay lab ↗</a
+      ><input
+        class="push"
+        id="token"
+        type="password"
+        placeholder="Operator token"
+        aria-label="Operator token"
+      /><button style="color: #14213a" id="load">Load runs</button>
+    </nav>
+  </header>
+  <main>
+    <div class="row">
+      <h1>Incident triage</h1>
+      <span class="muted push">Advisory only · No infrastructure changes</span>
+    </div>
+    <div id="err" role="alert"></div>
+    <div class="layout">
+      <aside>
+        <article>
+          <h2>New investigation</h2>
+          <form id="start">
+            <label
+              >Example<select id="example">
+                <option>Release regression</option>
+                <option>Healthy window</option>
+                <option>Insufficient traffic</option>
+                <option>Hidden canary failure</option>
+                <option>Metric ranking snapshot</option>
+              </select></label
+            >
+            <label
+              >Service<input name="service" value="checkout" required /></label
+            ><label
+              >Question<textarea rows="2" name="question" required>
+Is the checkout release affecting customers?</textarea
+              >
+            </label>
+            <div class="two" id="fields"></div>
+            <button class="primary">Run investigation →</button>
+          </form>
+        </article>
+        <article id="history">
+          <h2>Recent runs</h2>
+          <div id="recent"></div>
+        </article>
+      </aside>
+      <div>
+        <div id="result" aria-live="polite">
+          <section>
+            <div class="eyebrow">Workflow</div>
+            <h2>Start with a service snapshot</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>01 · Supervisor</h3>
+                <p>Plan the investigation and select specialists.</p>
+              </div>
+              <div class="card">
+                <h3>02 · Specialists</h3>
+                <p>Check signals, timing and reviewed cases in parallel.</p>
+              </div>
+              <div class="card">
+                <h3>03 · Decision</h3>
+                <p>Verify evidence and route uncertainty to a reviewer.</p>
+              </div>
+            </div>
+            Enter your operator token and run an example, or supply measurements
+            for one observation window.
+          </section>
+        </div>
+        <section id="human" hidden>
+          <h2>Record human decision</h2>
+          <form id="resolve">
+            <label
+              >Action<select name="action">
+                <option>approve</option>
+                <option>reject</option>
+                <option>redirect</option>
+                <option>context</option>
+              </select></label
+            >
+            <label
+              >Disposition<select name="decision">
+                <option>investigate</option>
+                <option>monitor</option>
+                <option>rollback_review</option>
+                <option>dismiss</option>
+              </select></label
+            >
+            <label
+              >Review note<textarea
+                required
+                minlength="8"
+                maxlength="500"
+                name="note"
+              ></textarea>
+            </label>
+            <label
+              >Reviewer token<input id="reviewer" required type="password"
+            /></label>
+            <button class="primary">Confirm decision</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      names = [
+        "requests",
+        "errors",
+        "p95_ms",
+        "deploy_minutes_ago",
+        "onset_minutes_ago",
+        "canary_requests",
+        "canary_errors",
+      ];
+    const el = (tag, parent, text, cls = "") => {
+      let x = document.createElement(tag);
+      x.className = cls;
+      x.textContent = text;
+      parent.append(x);
+      return x;
+    };
+    names.forEach((n, i) => {
+      let x = el(
+        "input",
+        el(
+          "label",
+          $("fields"),
+          [
+            "Requests",
+            "Errors",
+            "p95 (ms)",
+            "Deploy (min ago)",
+            "Onset (min ago)",
+            "Canary requests",
+            "Canary errors",
+          ][i],
+        ),
+        "",
+      );
+      x.type = "number";
+      x.min = 0;
+      x.name = n;
+      x.required = i < 2;
+    });
+    $("example").onchange = () =>
+      names.forEach(
+        (n, i) =>
+          ($("start").elements[n].value =
+            [
+              [4800, 312, 920, 24, 16],
+              [4800, 3, 212, "", ""],
+              [36, 1, "", "", ""],
+              [10000, 150, 384, 18, 9, 500, 100],
+              [10000, 150, 384, 18, 9, 500, 100],
+            ][$("example").selectedIndex][i] ?? ""),
+      );
+    $("example").onchange();
+    let current = "",
+      timer;
+    async function api(path, data, review = false) {
+      const headers = {
+        Authorization: "Bearer " + $(review ? "reviewer" : "token").value,
+        "Content-Type": "application/json",
+        "Idempotency-Key": crypto.randomUUID(),
+      };
+      const r = await fetch("/runs" + path, {
+        headers,
+        method: data ? "POST" : "GET",
+        body: JSON.stringify(data),
+      });
+      const body = await r.json();
+      if (!r.ok)
+        throw Error(
+          typeof body.detail === "string"
+            ? body.detail
+            : JSON.stringify(body.detail),
+        );
+      return body;
+    }
+    const safe = (fn) => async (e) => {
+      if (e) e.preventDefault();
+      $("err").textContent = "";
+      try {
+        await fn();
+      } catch (err) {
+        $("err").textContent = err.message;
+      }
+    };
+    async function recent() {
+      const rows = await api("");
+      $("recent").replaceChildren();
+      for (const r of rows) {
+        let b = el("button", $("recent"), r.service + " · " + r.id.slice(0, 5));
+        el("small", b, r.status);
+        b.onclick = safe(() => show(r.id));
+      }
+    }
+    $("load").onclick = safe(recent);
+    async function show(id) {
+      clearTimeout(timer);
+      current = id;
+      $("human").hidden = true;
+      $("resolve").reset();
+      const row = await api("/" + id);
+      if (current !== id) return;
+      const root = $("result");
+      root.replaceChildren();
+      let s = el("section", root, ""),
+        line = el("div", s, "", "row");
+      el("code", line, row.incident.service + " / " + id.slice(0, 8));
+      el(
+        "span",
+        line,
+        row.status === "review" ? "Human review" : row.status,
+        "push tag " + (row.status === "review" ? "warn" : ""),
+      );
+      el("h2", s, row.incident.question);
+      const r = row.report;
+      if (!r) {
+        el("p", s, "Waiting for worker results…");
+        timer = setTimeout(
+          safe(() => show(id)),
+          900,
+        );
+        return;
+      }
+      el(
+        "p",
+        s,
+        (r.mode || "unavailable") +
+          " mode · " +
+          row.elapsed_ms +
+          " ms worker time · Attempt " +
+          row.attempts,
+        "muted",
+      );
+      if (r.ranking) {
+        el("h3", s, "Root-cause ranking");
+        r.ranking.slice(0, 3).forEach((row, i) =>
+          el("p", s, i + 1 + ". " + row.service + " · score " + row.score, "muted"),
+        );
+      }
+      if (r.sequential) {
+        el("h3", s, "Sequential release evidence");
+        el("p", s, r.sequential.text);
+      }
+      if (r.confidence != null) el("p", s, "Hand-off confidence · " + r.confidence, "muted");
+      if (r.cost) el("p", s, "Estimated cost · $" + r.cost.usd + " · " + r.cost.input_tokens + " in / " + r.cost.output_tokens + " out", "muted");
+      if (r.traces) {
+        const d = el("details", s, "");
+        el("summary", d, "Agent traces");
+        el("pre", d, JSON.stringify(r.traces, null, 2));
+      }
+      if (r.routing) {
+        el("h3", s, `Evidence budget · ${r.routing.spent} / ${r.routing.budget}`);
+        for (const step of r.routing.trace) el("p", s, step.reason + " · " + (step.selected.join(" + ") || "stop") + " · remaining " + step.remaining, "muted");
+        if (r.routing.skipped.length) el("p", s, "Skipped · " + r.routing.skipped.join(", "));
+      }
+      let grid = el("div", s, "", "cards");
+      for (const a of r.results || []) {
+        let c = el("div", grid, "", "card");
+        el("div", c, a.fact.id + " / " + a.elapsed_ms + " ms", "eyebrow");
+        el("h3", c, a.role);
+        el("p", c, a.fact.text);
+        if (a.interpretation) el("p", c, a.interpretation);
+        for (const m of a.fact.matches || [])
+          el(
+            "p",
+            c,
+            m.id.slice(0, 8) + " · " + m.decision + " · " + m.note,
+            "muted",
+          );
+      }
+      el("div", s, "Policy recommendation", "eyebrow");
+      el("h2", s, (r.decision || "No decision").replaceAll("_", " "));
+      el("p", s, r.summary);
+      if (r.usage) {
+        const calls = Object.values(r.usage);
+        const sum = (key) => calls.reduce((a, c) => a + (c[key] || 0), 0);
+        el(
+          "p",
+          s,
+          "Recorded usage · " +
+            calls.length +
+            " responses · " +
+            sum("input_tokens") +
+            " input / " +
+            sum("output_tokens") +
+            " output tokens",
+          "muted",
+        );
+      }
+      if (r.proposal) el("p", s, "Model · " + r.proposal.summary);
+      const d = el("details", s, "");
+      el("summary", d, "Inspect assignments, inputs and citations");
+      el("pre", d, JSON.stringify(row, null, 2));
+      if (row.status === "review") {
+        s = el("section", root, "", "warn");
+        el("h2", s, "Review required");
+        r.reasons.forEach((t) => el("p", s, t));
+        $("human").hidden = false;
+      }
+      if (row.review) {
+        s = el("section", root, "");
+        el("div", s, "Human decision", "eyebrow");
+        el("h2", s, row.review.decision);
+        el("p", s, row.review.note);
+      }
+      await recent();
+    }
+    $("start").onsubmit = safe(async () => {
+      let data = Object.fromEntries(new FormData($("start")));
+      for (const n of names) data[n] = data[n] === "" ? null : Number(data[n]);
+      if ($("example").selectedIndex === 4) {
+        data.metrics = {
+          checkout: { error_ppm: 200000, latency_ms: 920, cpu_ppm: 810000 },
+          payments: { error_ppm: 4000, latency_ms: 180, cpu_ppm: 220000 },
+          catalog: { error_ppm: 3000, latency_ms: 140, cpu_ppm: 180000 },
+        };
+      }
+      let b = $("start").querySelector("button");
+      b.disabled = true;
+      try {
+        await show((await api("", data)).id);
+      } finally {
+        b.disabled = false;
+      }
+    });
+    $("resolve").onsubmit = safe(async () => {
+      const id = current;
+      await api(
+        "/" + id + "/review",
+        Object.fromEntries(new FormData($("resolve"))),
+        true,
+      );
+      if (id === current) await show(id);
+    });
+  </script>
+</html>

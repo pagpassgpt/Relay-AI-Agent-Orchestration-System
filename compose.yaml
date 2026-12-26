@@ -1,0 +1,76 @@
+x-runtime: &runtime
+  build: .
+  image: relay-local:dev
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    chroma:
+      condition: service_healthy
+
+x-common: &common
+  DATABASE_URL: postgresql://relay:localonly@postgres:5432/relay
+  REDIS_URL: redis://redis:6379/0
+  CHROMA_HOST: chroma
+  NO_PROXY: localhost,127.0.0.1,chroma,api
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: localonly
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -U, relay]
+      interval: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      retries: 30
+  chroma:
+    build: .
+    image: relay-local:dev
+    command: [chroma, run, --host, 0.0.0.0, --port, "8000", --path, /data]
+    volumes: [vectors:/data]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v2/heartbeat',timeout=2)"]
+      interval: 4s
+      retries: 30
+  api:
+    <<: *runtime
+    environment:
+      <<: *common
+      RELAY_TOKEN: ${RELAY_TOKEN:?copy .env.example to .env}
+      REVIEW_TOKEN: ${REVIEW_TOKEN:?set REVIEW_TOKEN}
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/',timeout=2)"]
+      interval: 4s
+      retries: 30
+  dispatcher:
+    <<: *runtime
+    command: [python, -m, app.worker]
+    environment: *common
+  worker:
+    <<: *runtime
+    command: [celery, -A, "app.worker:queue", worker, -l, INFO, --concurrency=2]
+    environment:
+      <<: *common
+      MODE: ${MODE:-rules}
+      RELAY_INTERRUPT: ${RELAY_INTERRUPT:-1}
+      RELAY_CHECKPOINT: ${RELAY_CHECKPOINT:-postgres}
+      RELAY_EMBEDDING: ${RELAY_EMBEDDING:-hybrid}
+      RELAY_PROBE_BUDGET: ${RELAY_PROBE_BUDGET:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+volumes:
+  pg:
+  vectors:

@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Rollout observatory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f2a;background:#f2f4ef;font:15px/1.5 system-ui,sans-serif}
+header{background:#102f29;color:white}nav,main{max-width:1250px;margin:auto;padding:18px 32px}
+nav,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav b{font-size:23px;letter-spacing:-1px}nav span{color:#bcd5ca}
+.end{margin-left:auto}small,.label{font:600 11px/1.5 monospace;letter-spacing:1.2px;text-transform:uppercase}
+.green{color:#b8f595}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.6vw,43px);letter-spacing:-1.8px;line-height:1.2;margin:6px 0}h2{font-size:19px;letter-spacing:-.5px}p{color:#51645d}.lead{margin:14px 0 22px}
+select,button{color:inherit;background:white;font:inherit;font-weight:600;padding:11px 15px;border:1px solid #cdd9d2;border-radius:8px;cursor:pointer}
+select{display:block;margin-top:5px;min-width:228px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}section{padding:23px;border-radius:16px;background:white;border:1px solid #dce2dc;min-width:0}
+.dark{background:#14392f;color:white;border-color:transparent;display:flex;flex-direction:column;gap:12px}.dark p{color:#c9e1d5}
+.mini{font-size:13px}.dark h2{font-size:26px;line-height:1.25}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0;border-block:1px solid #44675a}
+.pair strong{font-size:clamp(27px,3.2vw,40px);letter-spacing:-1.5px;display:block}.orange{color:#ffb080}#plot{width:100%;display:block;margin-top:6px}
+.legend{color:#23694e;font-weight:630;font-size:13px}.legend span{color:#b54d27;margin-right:16px}
+input{accent-color:#137552;flex:1;min-width:60px}#batch{font:600 13px monospace}.chart{margin-top:16px}
+.entry{display:grid;grid-template-columns:185px 1fr 100px;align-items:center;gap:12px;font-size:14px;margin:12px 0}
+.track{background:#eff2ee;border-radius:3px;height:14px}.bar{height:100%;border-radius:3px;background:#98aca4}
+.entry:last-child{font-weight:700}.entry:last-child .bar{background:#15765a}.entry:first-child .bar{background:#de7542}
+.count{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:#e2ebe4;border-radius:10px;padding:14px;margin-top:14px;color:#274b3c;font-size:14px}
+details{margin-top:16px}summary{cursor:pointer;color:#22634f;font-weight:620}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f6;padding:14px}footer{padding:14px 0;color:#556b60;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.lead .end{margin-left:0}main,nav{padding:15px}section{padding:17px}.entry{grid-template-columns:115px 1fr 78px;gap:6px;font-size:12px}nav span{display:none}.legend{font-size:12px}h1{letter-spacing:-1px}}
+</style></head><body>
+<header><nav><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18H12L21 7H31M12 18L21 29H31" stroke="#89b5a6" stroke-width="3" fill="none"/><g fill="#c6fa9b"><circle cx="5" cy="18" r="4"/><circle cx="30" cy="7" r="4"/><circle cx="30" cy="29" r="4"/></g></svg><b>Relay</b><span> / &nbsp; Rollout observatory</span><small class="green end">● &nbsp; Offline study</small></nav></header>
+<main><div class="flex lead"><div><small>Release analysis &nbsp; / &nbsp; 18,000 simulated rollouts</small><h1>Is the new release riskier?</h1><p>Separate a change in traffic mix from a change in failure rates.</p></div>
+<label class="end"><small>Scenario</small><select id="scenario"></select></label></div>
+<div class="grid"><section><div class="flex"><h2>Evidence over time</h2><small class="end">One synthetic rollout</small></div>
+<div class="legend"><span>━ Pooled traffic</span>━ Matched by region</div>
+<svg id="plot" viewBox="0 0 600 236" role="img" aria-label="Log evidence by batch"></svg>
+<div class="flex"><button id="restart">Restart</button><input id="slider" type="range" min="1" max="12" value="12" aria-label="Batch"><output id="batch"></output></div>
+<p class="mini" id="readout"></p>
+</section>
+<section class="dark" aria-live="polite"><small class="green" id="type"></small><h2 id="question"></h2>
+<div class="pair"><div><small>Wilson · v2</small><strong id="old" class="orange"></strong></div><div><small>Matched · v3</small><strong id="new" class="green"></strong></div></div>
+<p id="detail"></p><p id="cost" class="mini"></p>
+</section></div>
+<section class="chart"><div class="flex"><h2>Release flags by method</h2><small class="end">2,000 paired trials · full horizon</small></div>
+<div id="bars"></div>
+<div class="note" id="caution"></div>
+<details><summary>Inspect group counts, assumptions and results</summary><p>Each batch has 50 canary and 950 stable units. The chart shows log₁₀ evidence. A value of 2 means 100×, the review boundary. Curves continue after crossing for comparison. A live watch stops at its first release flag. Traffic must be randomized within each region and units must be independent. Evidence of a difference alone cannot establish cause. Service alerts are separate.</p><pre id="raw"></pre></details></section>
+<footer>Five held-out seeds · 12 batches per rollout · Eight scenarios plus a clustered-failure stress test · No model inference</footer>
+</main>
+<script>
+const data=/*RESULTS*/;
+const $=id=>document.getElementById(id);
+const meta={
+mix_only:['Traffic mix only','False release flags','Different customers, identical release risk.','Both releases fail at 6% in the east and 0.1% in the west. The canary receives more eastern traffic. Comparing within each region removes most false alarms.'],
+masked:['Hidden regression','Detected regressions','A real regression hides in the average.','The canary receives mostly low-risk traffic. Yet within each region it adds three percentage points of failure risk. Aggregate rates hide the change.'],
+small:['Small regression','Detected regressions','A smaller shift takes more evidence.','Stable traffic fails at 0.5%, canary traffic at 3.5%. Matched monitoring trades some early speed for stronger control of false alarms.'],
+large:['Large regression','Detected regressions','A sharp change needs a fast response.','Canary failures rise to 15% against a 0.5% stable rate. The snapshot rule waits for 100 canary units before it can flag.'],
+late:['Delayed regression','Detected after onset','The first seven batches look healthy.','Canary risk rises by 12 percentage points at batch eight. Early false flags are excluded from detection counts and listed in the trace.'],
+localized:['Regional failure','Detected regressions','Only one region deteriorates.','Western canary risk rises by six percentage points. Eastern risk stays flat. The matched detector includes separate bets for local changes.'],
+healthy:['Healthy rollout','False release flags','No effect in either region.','Both releases fail at 0.5%. Random variation can still produce a false flag.'],
+shared:['Shared outage','False release flags','Both releases fail together.','From batch four, failure risk rises to 6% in both versions. A separate service alarm must still reach a human.']
+};
+for(const [name,[label]] of Object.entries(meta))$('scenario').add(new Option(label,name));
+function curve(){
+ const d=data.demo[$('scenario').value],x=Number($('slider').value),a=d.pooled,b=d.trace.map(t=>t.log10_e);
+ const lo=Math.min(-1,Math.floor(Math.min(...a,...b))),hi=Math.max(3,Math.ceil(Math.max(...a,...b)));
+ const X=i=>44+48*i,Y=v=>197-(v-lo)*169/(hi-lo);
+ let svg='';
+ for(const y of [...new Set([hi,2,0,lo])]){
+  if(y===hi&&hi>3&&Y(2)-Y(hi)<15)continue;
+  if((y===lo&&Y(lo)-Y(0)<14)||(y===0&&Y(0)-Y(2)<14))continue;
+  svg+='<path stroke="'+(y===2?'#6c7773':'#d9e2dc')+'" stroke-dasharray="4 4" d="M44 '+Y(y)+'H572"/><text x="35" y="'+(Y(y)+5)+'" text-anchor="end" font-size="13" fill="#52685d">'+y+'</text>'
+ }
+ for(let i=0;i<12;i++)svg+='<text x="'+X(i)+'" y="221" font-size="13" text-anchor="middle" fill="#51665b">'+(i+1)+'</text>';
+ svg+='<text x="44" y="16" font-size="12" fill="#546a5d">log₁₀ evidence · review threshold = 2</text>';
+ for(const [line,color] of [[a,'#d76838'],[b,'#137459']]){
+  svg+='<polyline fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-width="3" points="'+line.slice(0,x).map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';
+  for(let i=0;i<x;i++)svg+='<circle cx="'+X(i)+'" cy="'+Y(line[i])+'" r="'+(i===x-1?5:3)+'" fill="'+color+'"/>'
+ }
+ $('plot').innerHTML=svg;$('batch').textContent='Batch '+x+' / 12';
+ $('readout').textContent='Pooled '+a[x-1].toFixed(2)+' · Matched '+b[x-1].toFixed(2)+' · '+(b.slice(0,x).some(v=>v>=2)?'Release flagged':'No matched release flag yet');
+ $('raw').textContent=JSON.stringify({batch:d.batches[x-1],trace:d.trace[x-1],summary:data.results[$('scenario').value]},null,2)
+}
+function render(){
+ const name=$('scenario').value,r=data.results[name],info=meta[name],pct=n=>(n/20).toFixed(2)+'%';
+ $('type').textContent=info[1];$('question').textContent=info[2];$('detail').textContent=info[3];
+ $('old').textContent=pct(r.wilson.signals);$('new').textContent=pct(r.stratified.signals);
+ $('cost').textContent=info[1].startsWith('False')?'Lower is better. Counts cover release flags only.':'Median batch among detections · v2 '+(r.wilson.median_signal_batch??'—')+' / v3 '+(r.stratified.median_signal_batch??'—');
+ $('bars').replaceChildren();
+ for(const [key,label] of [['wilson','Wilson snapshot'],['pooled','Pooled sequential'],['fixed','Matched, fixed onset'],['stratified','Matched, flexible onset']]){
+ const n=r[key].signals,row=document.createElement('div');row.className='entry';
+ row.innerHTML='<span>'+label+'</span><div class="track"><div class="bar" style="width:'+n/20+'%"></div></div><span class="count">'+n.toLocaleString('en-US')+' / 2,000</span>';$('bars').append(row)
+ }
+ $('caution').textContent='Stress test · Counting five repeated requests as independent caused '+data.cluster.request_flags+' false flags in 2,000 healthy rollouts. Grouping by the randomized unit reduced that to '+data.cluster.unit_flags+' on these same simulated rollouts.';
+ curve()
+}
+$('scenario').onchange=render;$('slider').oninput=curve;$('restart').onclick=()=>{$('slider').value=1;curve()};render()
+</script></body></html>

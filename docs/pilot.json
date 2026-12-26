@@ -1,0 +1,221 @@
+{
+  "seeds": [
+    113,
+    293,
+    619,
+    859,
+    1231
+  ],
+  "per_scenario": 1000,
+  "batches": 12,
+  "results": {
+    "healthy": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 8,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 5
+      },
+      "pooled": {
+        "signals": 1,
+        "before_onset": 0,
+        "median_signal_batch": 5,
+        "through_batch_2": 0
+      },
+      "stratified": {
+        "signals": 2,
+        "before_onset": 0,
+        "median_signal_batch": 6.5,
+        "through_batch_2": 0
+      }
+    },
+    "shared": {
+      "aggregate": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 5.0,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 41,
+        "before_onset": 0,
+        "median_signal_batch": 6,
+        "through_batch_2": 10
+      },
+      "pooled": {
+        "signals": 2,
+        "before_onset": 0,
+        "median_signal_batch": 5.0,
+        "through_batch_2": 0
+      },
+      "stratified": {
+        "signals": 1,
+        "before_onset": 0,
+        "median_signal_batch": 5,
+        "through_batch_2": 0
+      }
+    },
+    "mix_only": {
+      "aggregate": {
+        "signals": 3,
+        "before_onset": 0,
+        "median_signal_batch": 1,
+        "through_batch_2": 3
+      },
+      "wilson": {
+        "signals": 999,
+        "before_onset": 0,
+        "median_signal_batch": 2,
+        "through_batch_2": 823
+      },
+      "pooled": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 3.0,
+        "through_batch_2": 440
+      },
+      "stratified": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      }
+    },
+    "small": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 970,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 605
+      },
+      "pooled": {
+        "signals": 992,
+        "before_onset": 0,
+        "median_signal_batch": 4.0,
+        "through_batch_2": 200
+      },
+      "stratified": {
+        "signals": 990,
+        "before_onset": 0,
+        "median_signal_batch": 4.0,
+        "through_batch_2": 181
+      }
+    },
+    "large": {
+      "aggregate": {
+        "signals": 14,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 14
+      },
+      "wilson": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 1000
+      },
+      "pooled": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 999
+      },
+      "stratified": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 999
+      }
+    },
+    "late": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 989,
+        "before_onset": 11,
+        "median_signal_batch": 9,
+        "through_batch_2": 0
+      },
+      "pooled": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 8.0,
+        "through_batch_2": 0
+      },
+      "stratified": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 8.0,
+        "through_batch_2": 0
+      }
+    },
+    "localized": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 974,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 608
+      },
+      "pooled": {
+        "signals": 992,
+        "before_onset": 0,
+        "median_signal_batch": 4.0,
+        "through_batch_2": 224
+      },
+      "stratified": {
+        "signals": 996,
+        "before_onset": 0,
+        "median_signal_batch": 3.0,
+        "through_batch_2": 275
+      }
+    },
+    "masked": {
+      "aggregate": {
+        "signals": 1000,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 1000
+      },
+      "wilson": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "pooled": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "stratified": {
+        "signals": 975,
+        "before_onset": 0,
+        "median_signal_batch": 6,
+        "through_batch_2": 17
+      }
+    }
+  }
+}

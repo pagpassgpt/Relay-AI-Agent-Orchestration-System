@@ -1,0 +1,5 @@
+stable {'cumulative': 0.7607, 'switch': 0.7618, 'pooled': 0.6156, 'oracle': 0.7697, 'joint': 0.7655}
+abrupt {'cumulative': 0.5646, 'switch': 0.7307, 'pooled': 0.6263, 'oracle': 0.7631, 'joint': 0.7398}
+recurring {'cumulative': 0.6354, 'switch': 0.7309, 'pooled': 0.6244, 'oracle': 0.7641, 'joint': 0.7415}
+contaminated {'cumulative': 0.4945, 'switch': 0.6058, 'pooled': 0.5466, 'oracle': 0.6634, 'joint': 0.622}
+fast {'cumulative': 0.5208, 'switch': 0.6414, 'pooled': 0.6227, 'oracle': 0.7628, 'joint': 0.6718}

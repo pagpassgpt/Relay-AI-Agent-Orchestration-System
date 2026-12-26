@@ -1,0 +1,26 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.log
+.DS_Store
+*.egg-info/
+build/
+dist/
+.env.*
+!.env.example
+
+.metrics/
+.coverage
+*.sqlite*
+
+# Local data, credentials and generated environments
+*.parquet
+*.pem
+*.key
+*.db
+*.db-*
+.idea/
+.vscode/

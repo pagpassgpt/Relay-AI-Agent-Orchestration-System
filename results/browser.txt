@@ -1,0 +1,2 @@
+PASS: 16 offline replays and 375px viewport
+PASS: 8 scenarios, both slider endpoints, 360 px viewport

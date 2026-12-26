@@ -1,0 +1,301 @@
+{
+  "seeds": [
+    202701,
+    202702,
+    202703,
+    202704,
+    202705
+  ],
+  "per_scenario": 2000,
+  "batches": 12,
+  "results": {
+    "healthy": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 32,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 20
+      },
+      "pooled": {
+        "signals": 4,
+        "before_onset": 0,
+        "median_signal_batch": 5.0,
+        "through_batch_2": 1
+      },
+      "fixed": {
+        "signals": 4,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 3
+      },
+      "stratified": {
+        "signals": 5,
+        "before_onset": 0,
+        "median_signal_batch": 7,
+        "through_batch_2": 1
+      }
+    },
+    "shared": {
+      "aggregate": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 5.0,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 118,
+        "before_onset": 0,
+        "median_signal_batch": 5.0,
+        "through_batch_2": 21
+      },
+      "pooled": {
+        "signals": 3,
+        "before_onset": 0,
+        "median_signal_batch": 8,
+        "through_batch_2": 0
+      },
+      "fixed": {
+        "signals": 4,
+        "before_onset": 0,
+        "median_signal_batch": 3.0,
+        "through_batch_2": 0
+      },
+      "stratified": {
+        "signals": 6,
+        "before_onset": 0,
+        "median_signal_batch": 3.0,
+        "through_batch_2": 0
+      }
+    },
+    "mix_only": {
+      "aggregate": {
+        "signals": 5,
+        "before_onset": 0,
+        "median_signal_batch": 1,
+        "through_batch_2": 5
+      },
+      "wilson": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 1629
+      },
+      "pooled": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 3.0,
+        "through_batch_2": 923
+      },
+      "fixed": {
+        "signals": 7,
+        "before_onset": 0,
+        "median_signal_batch": 2,
+        "through_batch_2": 5
+      },
+      "stratified": {
+        "signals": 6,
+        "before_onset": 0,
+        "median_signal_batch": 3.5,
+        "through_batch_2": 2
+      }
+    },
+    "small": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 1937,
+        "before_onset": 0,
+        "median_signal_batch": 2,
+        "through_batch_2": 1214
+      },
+      "pooled": {
+        "signals": 1981,
+        "before_onset": 0,
+        "median_signal_batch": 4,
+        "through_batch_2": 482
+      },
+      "fixed": {
+        "signals": 1984,
+        "before_onset": 0,
+        "median_signal_batch": 4.0,
+        "through_batch_2": 602
+      },
+      "stratified": {
+        "signals": 1977,
+        "before_onset": 0,
+        "median_signal_batch": 4,
+        "through_batch_2": 412
+      }
+    },
+    "large": {
+      "aggregate": {
+        "signals": 39,
+        "before_onset": 0,
+        "median_signal_batch": 1,
+        "through_batch_2": 39
+      },
+      "wilson": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 2000
+      },
+      "pooled": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 2000
+      },
+      "fixed": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 2000
+      },
+      "stratified": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 1999
+      }
+    },
+    "late": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 1971,
+        "before_onset": 29,
+        "median_signal_batch": 9,
+        "through_batch_2": 0
+      },
+      "pooled": {
+        "signals": 1997,
+        "before_onset": 3,
+        "median_signal_batch": 8,
+        "through_batch_2": 0
+      },
+      "fixed": {
+        "signals": 1996,
+        "before_onset": 4,
+        "median_signal_batch": 9.0,
+        "through_batch_2": 0
+      },
+      "stratified": {
+        "signals": 1998,
+        "before_onset": 2,
+        "median_signal_batch": 8.0,
+        "through_batch_2": 0
+      }
+    },
+    "localized": {
+      "aggregate": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "wilson": {
+        "signals": 1950,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 1232
+      },
+      "pooled": {
+        "signals": 1983,
+        "before_onset": 0,
+        "median_signal_batch": 4,
+        "through_batch_2": 483
+      },
+      "fixed": {
+        "signals": 1986,
+        "before_onset": 0,
+        "median_signal_batch": 3.0,
+        "through_batch_2": 600
+      },
+      "stratified": {
+        "signals": 1995,
+        "before_onset": 0,
+        "median_signal_batch": 3,
+        "through_batch_2": 549
+      }
+    },
+    "masked": {
+      "aggregate": {
+        "signals": 2000,
+        "before_onset": 0,
+        "median_signal_batch": 1.0,
+        "through_batch_2": 2000
+      },
+      "wilson": {
+        "signals": 2,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 2
+      },
+      "pooled": {
+        "signals": 0,
+        "before_onset": 0,
+        "median_signal_batch": null,
+        "through_batch_2": 0
+      },
+      "fixed": {
+        "signals": 1580,
+        "before_onset": 0,
+        "median_signal_batch": 7.0,
+        "through_batch_2": 77
+      },
+      "stratified": {
+        "signals": 1945,
+        "before_onset": 0,
+        "median_signal_batch": 6,
+        "through_batch_2": 41
+      }
+    },
+    "clustered_null": {
+      "aggregate": {
+        "signals": 35,
+        "before_onset": 0,
+        "median_signal_batch": 1,
+        "through_batch_2": 35
+      },
+      "wilson": {
+        "signals": 350,
+        "before_onset": 0,
+        "median_signal_batch": 2.0,
+        "through_batch_2": 196
+      },
+      "pooled": {
+        "signals": 616,
+        "before_onset": 0,
+        "median_signal_batch": 6.0,
+        "through_batch_2": 139
+      },
+      "fixed": {
+        "signals": 341,
+        "before_onset": 0,
+        "median_signal_batch": 3,
+        "through_batch_2": 169
+      },
+      "stratified": {
+        "signals": 758,
+        "before_onset": 0,
+        "median_signal_batch": 5.0,
+        "through_batch_2": 179
+      }
+    }
+  }
+}

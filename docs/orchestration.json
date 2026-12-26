@@ -1,0 +1,259 @@
+{
+  "timing": {
+    "pairs": 30,
+    "scripted_ms_per_call": 40.0,
+    "peak_concurrent_calls": {
+      "serial": 1,
+      "parallel": 4
+    },
+    "p50_ms": {
+      "serial": 262.37,
+      "parallel": 146.58
+    },
+    "p95_ms": {
+      "serial": 301.67,
+      "parallel": 253.55
+    },
+    "paired_speedup": 1.8,
+    "samples_ms": {
+      "serial": [
+        267.93,
+        252.68,
+        262.2,
+        256.03,
+        265.73,
+        262.83,
+        260.85,
+        264.14,
+        261.77,
+        252.27,
+        263.74,
+        258.03,
+        273.93,
+        260.53,
+        262.54,
+        260.64,
+        265.77,
+        262.59,
+        260.25,
+        316.52,
+        259.55,
+        256.12,
+        267.48,
+        302.47,
+        257.65,
+        253.77,
+        300.68,
+        274.32,
+        261.98,
+        271.91
+      ],
+      "parallel": [
+        138.53,
+        142.58,
+        142.86,
+        140.24,
+        585.31,
+        158.02,
+        140.83,
+        137.52,
+        145.26,
+        150.22,
+        143.38,
+        149.82,
+        133.46,
+        137.98,
+        304.15,
+        185.58,
+        147.9,
+        153.25,
+        191.71,
+        156.91,
+        150.77,
+        143.76,
+        146.84,
+        178.98,
+        143.43,
+        142.23,
+        146.32,
+        148.35,
+        149.6,
+        140.55
+      ]
+    }
+  },
+  "injections": {
+    "none": {
+      "status": "completed",
+      "reasons": [],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "planner_timeout": {
+      "status": "review",
+      "reasons": [
+        "Supervisor unavailable or returned an invalid plan."
+      ],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "plan_unsure": {
+      "status": "review",
+      "reasons": [
+        "Supervisor unsure about scope."
+      ],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "tool_timeout": {
+      "status": "review",
+      "reasons": [
+        "release assessment failed validation or model unavailable."
+      ],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "wrong_source": {
+      "status": "review",
+      "reasons": [
+        "release assessment failed validation or model unavailable."
+      ],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "specialist_unsure": {
+      "status": "review",
+      "reasons": [
+        "changes specialist unsure."
+      ],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "invalid_response": {
+      "status": "review",
+      "reasons": [
+        "Synthesis unavailable or invalid citations."
+      ],
+      "proposal": null
+    },
+    "duplicate": {
+      "status": "review",
+      "reasons": [
+        "Synthesis unavailable or invalid citations."
+      ],
+      "proposal": null
+    },
+    "disagreement": {
+      "status": "review",
+      "reasons": [
+        "Model uncertain or disagrees with policy."
+      ],
+      "proposal": {
+        "decision": "investigate",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "verdict_unsure": {
+      "status": "review",
+      "reasons": [
+        "Model uncertain or disagrees with policy."
+      ],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": true,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "memory_outage": {
+      "status": "review",
+      "reasons": [
+        "History lookup failed."
+      ],
+      "proposal": {
+        "decision": "monitor",
+        "citations": [
+          "C1",
+          "T1",
+          "H1",
+          "R1"
+        ],
+        "unsure": false,
+        "summary": "[C1] Onset 9 min after deployment. Timing alone cannot establish cause. [T1] 50/10000 errors (0.50%), p95 300 ms."
+      }
+    },
+    "unsupported_claim": {
+      "status": "review",
+      "reasons": [
+        "Synthesis unavailable or invalid citations."
+      ],
+      "proposal": null
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "source": "https://raw.githubusercontent.com/logpai/loghub/master/BGL/BGL_2k.log",
+  "sha256": "2a819ea540909db682005c9cf948387a40729b5c2e9f19d430e29ce704825496",
+  "split": [
+    1200,
+    400,
+    400
+  ],
+  "validation_brier_gain": {
+    "FATAL": 0.0549850850112559,
+    "INFO": -0.0029790035441498238,
+    "SEVERE": 0.11036128677145003,
+    "WARNING": 0.059274235384508184
+  },
+  "retrospective_disagreement": {
+    "reviews": 35,
+    "alerts_in_review": 10,
+    "unreviewed_errors": 0
+  },
+  "all": {
+    "fatal_rule": {
+      "n": 400,
+      "alerts": 24,
+      "text_calls": 0,
+      "precision": 0.4897959183673469,
+      "recall": 1.0,
+      "f1": 0.6575342465753424,
+      "brier": 0.0625,
+      "tn_fp_fn_tp": [
+        351,
+        25,
+        0,
+        24
+      ]
+    },
+    "severity": {
+      "n": 400,
+      "alerts": 24,
+      "text_calls": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": 0.031212079271718218,
+      "tn_fp_fn_tp": [
+        376,
+        0,
+        24,
+        0
+      ]
+    },
+    "text": {
+      "n": 400,
+      "alerts": 24,
+      "text_calls": 400,
+      "precision": 1.0,
+      "recall": 0.5833333333333334,
+      "f1": 0.7368421052631579,
+      "brier": 0.02874412245927026,
+      "tn_fp_fn_tp": [
+        376,
+        0,
+        10,
+        14
+      ]
+    },
+    "cascade": {
+      "n": 400,
+      "alerts": 24,
+      "text_calls": 51,
+      "precision": 1.0,
+      "recall": 0.5833333333333334,
+      "f1": 0.7368421052631579,
+      "brier": 0.027534801619297344,
+      "tn_fp_fn_tp": [
+        376,
+        0,
+        10,
+        14
+      ]
+    }
+  },
+  "unseen_normalized_messages": {
+    "fatal_rule": {
+      "n": 324,
+      "alerts": 21,
+      "text_calls": 0,
+      "precision": 0.4772727272727273,
+      "recall": 1.0,
+      "f1": 0.6461538461538462,
+      "brier": 0.07098765432098765,
+      "tn_fp_fn_tp": [
+        280,
+        23,
+        0,
+        21
+      ]
+    },
+    "severity": {
+      "n": 324,
+      "alerts": 21,
+      "text_calls": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": 0.0342486252807208,
+      "tn_fp_fn_tp": [
+        303,
+        0,
+        21,
+        0
+      ]
+    },
+    "text": {
+      "n": 324,
+      "alerts": 21,
+      "text_calls": 324,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "brier": 0.028936591006488724,
+      "tn_fp_fn_tp": [
+        303,
+        0,
+        7,
+        14
+      ]
+    },
+    "cascade": {
+      "n": 324,
+      "alerts": 21,
+      "text_calls": 45,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "brier": 0.027506756813939968,
+      "tn_fp_fn_tp": [
+        303,
+        0,
+        7,
+        14
+      ]
+    }
+  }
+}

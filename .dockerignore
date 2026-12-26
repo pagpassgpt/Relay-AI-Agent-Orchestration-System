@@ -1,0 +1,15 @@
+*
+!app
+!tests
+!fixtures
+!requirements.txt
+!evaluate.py
+!learn.py
+!transfer.py
+!results
+results/*
+!results/router.json
+!results/mixed.json
+!results/full-bank.json.gz
+!results/joint.npy
+**/__pycache__

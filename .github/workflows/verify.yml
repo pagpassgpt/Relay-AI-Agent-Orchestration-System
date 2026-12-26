@@ -1,0 +1,49 @@
+name: Verify Relay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          cp .env.example .env
+          docker compose up -d --build --wait
+          pip install -r requirements.txt pytest pytest-cov ruff mypy playwright
+          python -m playwright install --with-deps chromium
+          ruff check app tests experiments scripts *.py
+          ruff format --check app tests experiments scripts *.py
+          mypy app --ignore-missing-imports
+          python scripts/evaluate_agents.py
+          python tests/replay_browser.py
+          python tests/lab_browser.py
+          python report.py
+          python tests/explorer_browser.py
+          python evidence.py
+          python field_report.py
+          python tests/field_browser.py
+          python verify_switch.py
+          python learn.py > /tmp/learning.json
+          python robust.py > /tmp/robust.json
+          python drift.py > /tmp/drift.json
+          git diff --exit-code -- results/router.json results/mixed.json
+          python trial.py > /tmp/heldout.json
+          diff -u docs/heldout.json /tmp/heldout.json
+          python cluster_check.py > /tmp/cluster.json
+          diff -u docs/cluster.json /tmp/cluster.json
+          python -m pytest -q --cov=app --cov-fail-under=88
+          python evaluate.py
+          docker compose exec -T -u root api pip install pytest
+          docker compose exec -T -e STACK_URL=http://127.0.0.1:8080 api python -m pytest tests/test_stack.py -q
+          set -a
+          source .env
+          STACK_URL=http://127.0.0.1:8080 python tests/browser.py
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down -v
