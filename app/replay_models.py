@@ -74,7 +74,7 @@ class ReplayModels:
         parsed._usage = {
             "model": "replay-trace",
             "provider": "replay",
-            "input_tokens": 80 + 10 * len(self.calls),
+            "input_tokens": 80,
             "output_tokens": 24,
         }
         parsed._trace = {

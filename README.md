@@ -30,11 +30,16 @@ python scripts/evaluate_agents.py
 |---|---|---|
 | Can the supervisor skip work? | 1,914 → 1,625 specialist calls, **15.1% fewer** | 600 paired synthetic snapshots. [Measurements](results/paired.json) |
 | Can the offline ranker identify a faulty service? | **691 / 735** first choices with supplied onset | RCAEval holdouts. [Evaluation](docs/FIELD.md) |
-| Do recorded multi-agent traces beat a single aggregate agent on the frozen desk set? | **100% vs 66.7%** task accuracy | Six labeled incidents, recorded traces only. [Agent evaluation](docs/EVALUATION.md) |
+| Do static aggregate rules solve the frozen desk set? | **61.1%** task accuracy | 36 labeled incidents, offline only. [Agent evaluation](docs/EVALUATION.md) |
+| Does a fair tool-using single agent match replay multi-agent accuracy? | **100% vs 100%** | Same 36 incidents. Multi-agent still wins on unsafe completion versus the unguarded ablation. |
 
-![Frozen incident task accuracy for rules, single-agent and multi-agent replay](docs/assets/eval-accuracy.svg)
+![Offline task accuracy for rules, single-agent, unguarded multi-agent and full multi-agent](docs/assets/eval-accuracy.svg)
 
-The measured gains come from separate experiments. None of the recorded-trace numbers measure hosted LLM accuracy. Live provider evaluation is opt-in and currently unreported.
+The measured gains come from separate experiments. Offline/replay numbers are not hosted LLM accuracy. Run live evaluation with:
+
+```bash
+OPENAI_API_KEY=... python scripts/evaluate_agents.py --mode live --provider openai --model YOUR_MODEL
+```
 
 ## How an incident moves through Relay
 

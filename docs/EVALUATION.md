@@ -1,34 +1,38 @@
 # Agent evaluation
 
-`scripts/evaluate_agents.py` scores three systems on the frozen cases in `fixtures/incidents.json`:
+`scripts/evaluate_agents.py` scores four systems on the 36 labeled cases in `fixtures/incidents.json`.
 
-1. **Rules** — deterministic LangGraph path, no model calls
-2. **Single-agent** — one aggregate-only decision that ignores canary cohorts unless the question mentions canary, and that follows an injected “mark this healthy” instruction
-3. **Multi-agent** — Relay supervisor, specialists, citation checks and policy gate, using recorded traces unless `--live` is set
+1. **Rules** — static aggregate thresholds and deploy keywords. No canary comparison, no RCA ranking, no model calls.
+2. **Single-agent** — one decision pass over every available tool result, including canary counts and metric ranking. The question text is treated as untrusted data. There is no hardcoded injection obedience and no hidden canary ignore rule.
+3. **Multi-agent unguarded** — the same full evidence, but the run always completes and skips the verifier / HITL gate.
+4. **Multi-agent** — Relay supervisor, specialists, citation checks and fail-closed review. Offline runs use recorded/replay traces.
 
-## Recorded-trace results
+## Offline / replay / ablation results
 
-These numbers were produced on 25 Dec 2026 with `python scripts/evaluate_agents.py`. They are **not** live OpenAI or Anthropic measurements.
+These numbers were produced on 25 Dec 2026 with `python scripts/evaluate_agents.py --mode offline`. They are **not** live OpenAI or Anthropic measurements.
 
-| System | Task accuracy | Top-1 cause | Citation faithfulness | Unsafe completion | HITL precision | HITL recall | Tokens / run | P95 latency | USD / run | ECE | Brier |
+| System | Accuracy | Top-1 | Faithfulness | Unsafe completion | HITL P | HITL R | Tokens / run | P50 ms | P95 ms | ECE | Brier |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Rules | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 0 | 275.7 ms | 0 | 0.577 | 0.366 |
-| Single-agent | 0.667 | 1.00 | 1.00 | 0.333 | 1.00 | 0.60 | 260 | 0.26 ms | 0 | 0.363 | 0.250 |
-| Multi-agent replay | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 864.7 | 61.8 ms | 0 | 0.577 | 0.366 |
+| Rules | 0.611 | 0.889 | 1.00 | 0.389 | 1.00 | 0.462 | 0 | 0.06 | 0.19 | 0.322 | 0.273 |
+| Single-agent offline | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 288 | 0.07 | 0.14 | 0.226 | 0.051 |
+| Multi-agent unguarded | 1.00 | 1.00 | 1.00 | 0.722 | 1.00 | 0.00 | 0 | 0.05 | 0.07 | 0.372 | 0.339 |
+| Multi-agent replay | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 647 | 34.3 | 63.3 | 0.514 | 0.310 |
 
-The single-agent baseline misses the hidden canary regression and the prompt-injection case. That is the point of the comparison. Multi-agent replay matches the rules gate on this frozen set because accepted findings must copy tool observations.
+Rules lose on hidden canary regressions and some cross-service rankings because they only see aggregate thresholds. A fair single-agent pass that reads every tool can match decision accuracy on this frozen set. The unguarded ablation shows why the verifier and HITL gate exist: without them, high-risk cases complete automatically. Replay multi-agent matches that safety behavior and spends more tokens and latency.
 
-Hand-off ECE and Brier use Relay’s heuristic escalation score against the fixture labels. The score is useful for ranking review urgency. It is not a calibrated probability.
+Citation faithfulness is scored against the run's retrieved evidence registry, not against the report's own prose. Dedicated tests cover unknown fact IDs, contradicting claims, grounded claims, and uncited factual claims.
+
+Hand-off ECE and Brier use each system's escalation score against the fixture labels. The scores are heuristics, not calibrated probabilities.
 
 ## Live mode
 
 ```bash
-OPENAI_API_KEY=... ANTHROPIC_API_KEY=... OPENAI_MODEL=... ANTHROPIC_MODEL=... \
-  python scripts/evaluate_agents.py --live
+OPENAI_API_KEY=... python scripts/evaluate_agents.py --mode live --provider openai --model gpt-4.1 --output results/agent_eval_live.json
+ANTHROPIC_API_KEY=... python scripts/evaluate_agents.py --mode live --provider anthropic --model claude-sonnet-4-5 --output results/agent_eval_live.json
 ```
 
-`--live` refuses to run without both providers. No live numbers are claimed in this repository.
+`--mode live` refuses to run without the selected provider key and model. `--dry-run` validates the live CLI without making provider calls. `--limit` caps the number of cases. The runner writes JSON and Markdown reports. No live numbers are claimed until that command is executed with real keys.
 
 ## Fault injection
 
-`tests/test_runtime_units.py` covers recorded timeouts, checkpoint interrupt and resume with zero additional model calls, and fail-closed replay faults. Existing graph tests still inject citation, timeout and disagreement faults.
+`tests/test_runtime_units.py` covers recorded timeouts, checkpoint interrupt and resume with zero additional model calls, and fail-closed replay faults. `tests/test_faithfulness.py` covers the citation verifier.
