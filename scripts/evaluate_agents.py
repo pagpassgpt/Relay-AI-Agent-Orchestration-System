@@ -158,11 +158,19 @@ def single_live(incident, models):
     }
 
 
-def unguarded(incident):
-    report = single_offline(incident)
+def unguarded(incident, models):
+    report = build(models, lambda _: [], guarded=False).invoke({"incident": incident})[
+        "report"
+    ]
+    report["evidence_facts"] = {
+        row["fact"]["id"]: row["fact"] for row in report.get("results") or []
+    }
     report["status"] = "completed"
-    report["mode"] = "offline-unguarded"
-    report["confidence"] = 0.35
+    report["mode"] = (
+        "live-unguarded"
+        if models.__class__.__name__ != "ReplayModels"
+        else "offline-unguarded"
+    )
     return report
 
 
@@ -345,9 +353,17 @@ def main(argv=None):
             )
         )
         start = perf_counter()
-        report = unguarded(case["incident"])
+        report = unguarded(case["incident"], live_models if mode == "live" else replay)
+        usage = report.get("cost") or {}
+        tokens = usage.get("input_tokens", 0) + usage.get("output_tokens", 0)
         systems["multi_agent_unguarded"].append(
-            pack(case, report, (perf_counter() - start) * 1000, 0, 0.0)
+            pack(
+                case,
+                report,
+                (perf_counter() - start) * 1000,
+                tokens,
+                usage.get("usd", 0.0),
+            )
         )
         start = perf_counter()
         report = multi(case["incident"], live_models if mode == "live" else replay)

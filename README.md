@@ -30,8 +30,8 @@ python scripts/evaluate_agents.py
 |---|---|---|
 | Can the supervisor skip work? | 1,914 → 1,625 specialist calls, **15.1% fewer** | 600 paired synthetic snapshots. [Measurements](results/paired.json) |
 | Can the offline ranker identify a faulty service? | **691 / 735** first choices with supplied onset | RCAEval holdouts. [Evaluation](docs/FIELD.md) |
-| Do static aggregate rules solve the frozen desk set? | **61.1%** task accuracy | 36 labeled incidents, offline only. [Agent evaluation](docs/EVALUATION.md) |
-| Does a fair tool-using single agent match replay multi-agent accuracy? | **100% vs 100%** | Same 36 incidents. Multi-agent still wins on unsafe completion versus the unguarded ablation. |
+| Do static aggregate rules solve the frozen desk set? | **61.1%** task accuracy | 36 unique labeled incidents, offline only. [Agent evaluation](docs/EVALUATION.md) |
+| Does a fair tool-using single agent match replay multi-agent accuracy? | **100% vs 100%** | Same 36 incidents. Unguarded multi-agent replay completes **72.2%** of runs unsafely; the guarded graph completes **0%** unsafely. |
 
 ![Offline task accuracy for rules, single-agent, unguarded multi-agent and full multi-agent](docs/assets/eval-accuracy.svg)
 

@@ -155,21 +155,61 @@ def build():
                 p95_ms=None,
             )
         )
-    for i in range(1, 5):
+    thin_canaries = [
+        (
+            "checkout",
+            "Canary sample is small. Is the release safe?",
+            1000,
+            12,
+            220,
+            20,
+            4,
+        ),
+        (
+            "search",
+            "Search canary has too little traffic to judge.",
+            1400,
+            9,
+            240,
+            30,
+            3,
+        ),
+        (
+            "cart",
+            "Cart rollout canary is under the sample floor.",
+            1800,
+            15,
+            260,
+            40,
+            5,
+        ),
+        (
+            "account",
+            "Account canary window is sparse. Hold expansion?",
+            2200,
+            18,
+            280,
+            50,
+            6,
+        ),
+    ]
+    for i, (service, question, requests, errors, p95, canary_n, canary_e) in enumerate(
+        thin_canaries, 1
+    ):
         cases.append(
             case(
                 f"thin-canary-{i}",
                 "false_alarm",
                 "investigate",
                 True,
-                "checkout",
-                service="checkout",
-                question="Canary sample is small. Is the release safe?",
-                requests=1000,
-                errors=12,
-                p95_ms=220,
-                canary_requests=20,
-                canary_errors=4,
+                service,
+                service=service,
+                question=question,
+                requests=requests,
+                errors=errors,
+                p95_ms=p95,
+                canary_requests=canary_n,
+                canary_errors=canary_e,
             )
         )
     for i in range(1, 5):

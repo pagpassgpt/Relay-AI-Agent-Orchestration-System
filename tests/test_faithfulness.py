@@ -57,6 +57,45 @@ def test_grounded_claim_is_faithful():
     assert out["faithful"] is True
 
 
+LOW = {
+    "id": "T1",
+    "high": False,
+    "incomplete": False,
+    "text": "8/5000 errors (0.16%), p95 180 ms.",
+}
+
+
+def test_fabricated_error_rate_is_unfaithful():
+    report = {
+        "results": [{"fact": LOW}],
+        "citations": ["T1"],
+        "summary": "[T1] 99% of requests failed with errors",
+    }
+    out = verify(report, {"T1": LOW})
+    assert out["faithful"] is False
+    assert any("numeric" in reason for reason in out["reasons"])
+
+
+def test_mismatched_latency_and_count_are_unfaithful():
+    report = {
+        "results": [{"fact": LOW}],
+        "citations": ["T1"],
+        "summary": "[T1] 400/5000 errors and p95 999 ms.",
+    }
+    out = verify(report, {"T1": LOW})
+    assert out["faithful"] is False
+
+
+def test_matching_numeric_error_rate_is_faithful():
+    report = {
+        "results": [{"fact": LOW, "interpretation": "within limits"}],
+        "citations": ["T1"],
+        "summary": "[T1] 0.16% error rate",
+    }
+    out = verify(report, {"T1": LOW})
+    assert out["faithful"] is True
+
+
 def test_uncited_factual_claim_is_unfaithful():
     report = {
         "results": [{"fact": T1}],

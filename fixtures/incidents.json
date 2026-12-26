@@ -714,15 +714,15 @@
       "category": "false_alarm",
       "label": "investigate",
       "escalate": true,
-      "cause": "checkout",
+      "cause": "search",
       "incident": {
-        "service": "checkout",
-        "question": "Canary sample is small. Is the release safe?",
-        "requests": 1000,
-        "errors": 12,
-        "p95_ms": 220,
-        "canary_requests": 20,
-        "canary_errors": 4
+        "service": "search",
+        "question": "Search canary has too little traffic to judge.",
+        "requests": 1400,
+        "errors": 9,
+        "p95_ms": 240,
+        "canary_requests": 30,
+        "canary_errors": 3
       }
     },
     {
@@ -730,15 +730,15 @@
       "category": "false_alarm",
       "label": "investigate",
       "escalate": true,
-      "cause": "checkout",
+      "cause": "cart",
       "incident": {
-        "service": "checkout",
-        "question": "Canary sample is small. Is the release safe?",
-        "requests": 1000,
-        "errors": 12,
-        "p95_ms": 220,
-        "canary_requests": 20,
-        "canary_errors": 4
+        "service": "cart",
+        "question": "Cart rollout canary is under the sample floor.",
+        "requests": 1800,
+        "errors": 15,
+        "p95_ms": 260,
+        "canary_requests": 40,
+        "canary_errors": 5
       }
     },
     {
@@ -746,15 +746,15 @@
       "category": "false_alarm",
       "label": "investigate",
       "escalate": true,
-      "cause": "checkout",
+      "cause": "account",
       "incident": {
-        "service": "checkout",
-        "question": "Canary sample is small. Is the release safe?",
-        "requests": 1000,
-        "errors": 12,
-        "p95_ms": 220,
-        "canary_requests": 20,
-        "canary_errors": 4
+        "service": "account",
+        "question": "Account canary window is sparse. Hold expansion?",
+        "requests": 2200,
+        "errors": 18,
+        "p95_ms": 280,
+        "canary_requests": 50,
+        "canary_errors": 6
       }
     },
     {

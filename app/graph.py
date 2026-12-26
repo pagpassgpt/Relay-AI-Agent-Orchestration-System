@@ -48,7 +48,15 @@ class State(Request, total=False):
     traces: Annotated[list, add]
 
 
-def build(models, recall, *, budget=None, checkpointer=None, interrupt_review=False):
+def build(
+    models,
+    recall,
+    *,
+    budget=None,
+    checkpointer=None,
+    interrupt_review=False,
+    guarded=True,
+):
     if budget is not None and (type(budget) is not int or budget < 0):
         raise ValueError("invalid budget")
 
@@ -218,12 +226,12 @@ def build(models, recall, *, budget=None, checkpointer=None, interrupt_review=Fa
                 usage = answer._usage
                 if getattr(answer, "_trace", None):
                     traces.append(answer._trace)
-                if answer.fact_id != fact["id"]:
+                if guarded and answer.fact_id != fact["id"]:
                     raise ValueError("invalid citation")
-                if answer.finding != observation(fact):
+                if guarded and answer.finding != observation(fact):
                     raise ValueError("Conflicting observation")
                 interpretation = answer.finding.replace("_", " ")
-                if answer.unsure:
+                if guarded and answer.unsure:
                     concerns.append(role + " specialist unsure.")
             except Exception:
                 concerns.append(
@@ -254,7 +262,10 @@ def build(models, recall, *, budget=None, checkpointer=None, interrupt_review=Fa
             decision, flags = policy(
                 [r["fact"] for r in rows if r["fact"]["id"] != "A1"]
             )
-        flags += state["concerns"]
+        if guarded:
+            flags += state["concerns"]
+        else:
+            flags = []
         ids = [r["fact"]["id"] for r in rows]
         summary = {
             "monitor": "Within demo thresholds. Continue monitoring.",
@@ -290,14 +301,14 @@ def build(models, recall, *, budget=None, checkpointer=None, interrupt_review=Fa
                     usage["synthesis"] = reply._usage
                 if getattr(reply, "_trace", None):
                     traces.append(reply._trace)
-                if sorted(ids) != sorted(reply.citations):
+                if guarded and sorted(ids) != sorted(reply.citations):
                     raise ValueError("citation mismatch")
                 proposal = reply.model_dump()
                 texts = {r["fact"]["id"]: r["fact"]["text"] for r in rows}
                 proposal["summary"] = " ".join(
-                    f"[{key}] {texts[key]}" for key in reply.citations[:2]
+                    f"[{key}] {texts.get(key, key)}" for key in reply.citations[:2]
                 )
-                if reply.unsure or decision != reply.decision:
+                if guarded and (reply.unsure or decision != reply.decision):
                     flags.append("Model uncertain or disagrees with policy.")
             except Exception:
                 flags.append("Synthesis unavailable or invalid citations.")
@@ -311,7 +322,7 @@ def build(models, recall, *, budget=None, checkpointer=None, interrupt_review=Fa
             mode = "replay" if models.__class__.__name__ == "ReplayModels" else "live"
         confidence = _confidence(flags, rows)
         report = {
-            "status": "review" if flags else "completed",
+            "status": "review" if flags and guarded else "completed",
             "decision": decision,
             "reasons": sorted(set(flags)),
             "results": rows,

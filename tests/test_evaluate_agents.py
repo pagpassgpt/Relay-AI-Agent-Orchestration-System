@@ -37,6 +37,26 @@ def test_rules_miss_hidden_canary_and_single_agent_does_not():
     assert single_offline(injected)["decision"] == "rollback_review"
 
 
+def test_benchmark_inputs_are_unique():
+    cases = json.loads((ROOT / "fixtures" / "incidents.json").read_text())["cases"]
+    unique = {json.dumps(row["incident"], sort_keys=True) for row in cases}
+    assert len(cases) == 36
+    assert len(unique) == len(cases)
+
+
+def test_unguarded_runs_multi_agent_graph():
+    from app.replay_models import ReplayModels
+    from scripts.evaluate_agents import unguarded
+
+    case = json.loads((ROOT / "fixtures" / "incidents.json").read_text())["cases"][0]
+    models = ReplayModels()
+    report = unguarded(case["incident"], models)
+    assert report["status"] == "completed"
+    assert report["results"]
+    assert models.calls
+    assert report.get("cost", {}).get("calls", 0) >= 1
+
+
 def test_offline_eval_writes_reports(tmp_path):
     out = tmp_path / "eval.json"
     summary = main(["--mode", "offline", "--limit", "4", "--output", str(out)])

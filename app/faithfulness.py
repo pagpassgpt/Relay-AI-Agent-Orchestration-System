@@ -9,6 +9,10 @@ CLAIMISH = re.compile(
     r"\b(error|errors|canary|latency|p95|rollback|breach|healthy|regression|cause)\b",
     re.I,
 )
+PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
+LATENCY = re.compile(r"(\d+(?:\.\d+)?)\s*ms\b", re.I)
+RATIO = re.compile(r"\b(\d+)\s*/\s*(\d+)\b")
+NUMBER = re.compile(r"\b\d+(?:\.\d+)?\b")
 
 
 def registry_from_report(report):
@@ -20,6 +24,60 @@ def registry_from_report(report):
     for key, fact in (report.get("evidence_facts") or {}).items():
         facts[key] = fact
     return facts
+
+
+def _norm(value):
+    number = float(value)
+    return round(number, 4)
+
+
+def _numbers(text):
+    cleaned = FACT_ID.sub(" ", text or "")
+    cleaned = re.sub(r"\bp95\b", " ", cleaned, flags=re.I)
+    values = set()
+    for match in PERCENT.findall(cleaned):
+        values.add(("pct", _norm(match)))
+    for match in LATENCY.findall(cleaned):
+        values.add(("ms", _norm(match)))
+    for left, right in RATIO.findall(cleaned):
+        values.add(("ratio", int(left), int(right)))
+    stripped = PERCENT.sub(" ", cleaned)
+    stripped = LATENCY.sub(" ", stripped)
+    stripped = RATIO.sub(" ", stripped)
+    for match in NUMBER.findall(stripped):
+        values.add(("num", _norm(match)))
+    return values
+
+
+def _evidence_numbers(fact):
+    blob = " ".join(str(value) for value in fact.values())
+    values = _numbers(blob)
+    for key, value in fact.items():
+        if isinstance(value, bool) or value is None:
+            continue
+        if isinstance(value, (int, float)):
+            values.add(("num", _norm(value)))
+            if "ppm" in key:
+                values.add(("pct", _norm(value / 10000)))
+    return values
+
+
+def _numbers_supported(claim, facts):
+    claimed = _numbers(claim)
+    if not claimed:
+        return True
+    available = set()
+    for fact in facts:
+        available |= _evidence_numbers(fact)
+    for item in claimed:
+        if item in available:
+            continue
+        if item[0] == "pct" and ("num", item[1]) in available:
+            continue
+        if item[0] == "num" and ("pct", item[1]) in available:
+            continue
+        return False
+    return True
 
 
 def _supported(claim, fact):
@@ -117,5 +175,9 @@ def verify(report, evidence_facts=None):
         if known and not any(_supported(claim, fact) for fact in known):
             reasons.append(
                 "unsupported claim for " + ",".join(fact["id"] for fact in known)
+            )
+        if known and not _numbers_supported(claim, known):
+            reasons.append(
+                "numeric claim unsupported by " + ",".join(fact["id"] for fact in known)
             )
     return {"faithful": not reasons, "reasons": sorted(set(reasons))}
